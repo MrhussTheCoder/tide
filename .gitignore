@@ -1,0 +1,7 @@
+data/tide-pro.gguf
+runtime/
+share/
+paused-training/
+node_modules/
+__pycache__/
+*.log

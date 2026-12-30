@@ -1,0 +1,2149 @@
+=== calc
+plan: It needs number boxes, a formula and a result that updates while typing.
+html:
+<h1>{{title}}</h1>
+{{inputs}}
+<p id="out" class="big"></p>
+js:
+{{read}}
+function update() {
+{{work}}
+}
+document.querySelectorAll('input').forEach((box) => box.addEventListener('input', update));
+update();
+case: tip calculator ~ app to split a restaurant bill ~ how much should I tip calculator || Tip Splitter ~ Fair Share ~ Table for Four || in=bill:Bill:60,tip:Tip %:15,people:People:2 || work=const total = bill.value * (1 + tip.value / 100);;out.textContent = 'Each pays ' + (total / people.value).toFixed(2);
+case: kilometers to miles converter ~ convert km to miles || Km to Miles ~ Mile Marker || in=km:Kilometers:10 || work=out.textContent = (km.value * 0.621371).toFixed(2) + ' miles';
+case: celsius to fahrenheit converter ~ temperature converter ~ convert temperature || Hot or Cold ~ Degree Swap || in=c:Celsius:20 || work=out.textContent = (c.value * 9 / 5 + 32).toFixed(1) + ' °F';
+case: bmi calculator ~ body mass index app || Body Check ~ BMI Reader || in=kg:Weight in kg:70,cm:Height in cm:175 || work=const bmi = kg.value / (cm.value / 100) ** 2;;const word = bmi < 18.5 ? 'under' : bmi < 25 ? 'healthy' : bmi < 30 ? 'over' : 'high';;out.textContent = bmi.toFixed(1) + ' (' + word + ')';
+case: loan calculator ~ mortgage payment calculator ~ monthly payment app || Loan Look ~ Monthly || in=sum:Amount:10000,rate:Yearly interest %:5,years:Years:3 || work=const r = rate.value / 1200, n = years.value * 12;;const pay = r ? sum.value * r / (1 - (1 + r) ** -n) : sum.value / n;;out.textContent = pay.toFixed(2) + ' a month';
+case: discount calculator ~ sale price calculator || Sale Price ~ Off the Tag || in=price:Price:80,off:Discount %:25 || work=const now = price.value * (1 - off.value / 100);;out.textContent = 'You pay ' + now.toFixed(2) + ' and save ' + (price.value - now).toFixed(2);
+case: fuel cost calculator ~ road trip cost calculator || Trip Cost ~ Full Tank || in=km:Distance in km:300,use:Litres per 100 km:7,price:Price per litre:1.8 || work=const litres = km.value * use.value / 100;;out.textContent = litres.toFixed(1) + ' litres, ' + (litres * price.value).toFixed(2) + ' in total';
+case: savings goal calculator ~ how long until I can afford something || Nearly There ~ Goal Jar || in=goal:Goal:900,have:Saved so far:150,week:Saved each week:50 || work=const left = Math.max(0, goal.value - have.value);;out.textContent = left ? Math.ceil(left / week.value) + ' weeks to go' : 'You made it!';
+case: paint calculator ~ how much paint do I need || Paint Pot ~ Two Coats || in=w:Wall width in m:4,h:Wall height in m:2.5,coats:Coats:2 || work=const area = w.value * h.value * coats.value;;out.textContent = (area / 10).toFixed(1) + ' litres for ' + area.toFixed(1) + ' square metres';
+case: speed calculator ~ running pace calculator || Pace Maker ~ Split Time || in=km:Distance in km:5,min:Minutes:28 || work=const pace = min.value / km.value, m = Math.floor(pace);;const s = Math.round((pace - m) * 60);;out.textContent = m + ':' + String(s).padStart(2, '0') + ' per km';
+case: recipe scaler ~ app to scale a recipe for more people || More Plates ~ Scale It || in=amount:Amount in the recipe:200,from:Serves:4,to:You need:6 || work=out.textContent = 'Use ' + (amount.value * to.value / from.value).toFixed(0);
+case: percentage calculator ~ what percent is one number of another || Percent Pal ~ Part of Whole || in=part:Part:30,whole:Whole:120 || work=out.textContent = (part.value / whole.value * 100).toFixed(1) + '%';
+case: grade average calculator ~ average of three scores || Mean Machine ~ Three Marks || in=a:First:70,b:Second:85,d:Third:90 || work=const sum = Number(a.value) + Number(b.value) + Number(d.value);;out.textContent = 'Average ' + (sum / 3).toFixed(1);
+case: dog years calculator ~ how old is my dog in human years || Dog Years ~ Old Paws || in=age:Dog age:4 || work=const n = Number(age.value);;out.textContent = (n <= 2 ? n * 10.5 : 21 + (n - 2) * 4) + ' human years';
+case: hourly pay calculator ~ salary calculator from hours || Pay Day ~ Clocked In || in=hours:Hours a week:38,pay:Pay per hour:21 || work=const week = hours.value * pay.value;;out.textContent = week.toFixed(2) + ' a week, ' + (week * 52).toFixed(0) + ' a year';
+case: electricity cost calculator ~ what does my heater cost to run || Watt Now ~ Power Bill || in=watt:Watts:1500,hours:Hours a day:3,rate:Price per kWh:0.3 || work=const day = watt.value / 1000 * hours.value * rate.value;;out.textContent = day.toFixed(2) + ' a day, ' + (day * 30).toFixed(2) + ' a month';
+=== text
+plan: One text box and a result below it. The work happens in a small function that runs on every key.
+html:
+<h1>{{title}}</h1>
+<textarea id="text" rows="6" placeholder="Type or paste here"></textarea>
+<p id="out" class="big"></p>
+js:
+const text = document.getElementById('text'), out = document.getElementById('out');
+function change(s) {
+{{work}}
+}
+text.addEventListener('input', () => { out.textContent = change(text.value); });
+case: word counter ~ count words and characters ~ app that counts my words || Word Count ~ Tally Text || work=const words = s.trim() ? s.trim().split(/\s+/).length : 0;;return words + ' words, ' + s.length + ' characters';
+case: text reverser ~ write text backwards || Backwards ~ Mirror Text || work=return [...s].reverse().join('');
+case: uppercase converter ~ make my text all caps || Loud Text ~ Big Letters || work=return s.toUpperCase();
+case: title case converter ~ capitalize every word || Title Maker ~ Proper Caps || work=return s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+case: palindrome checker ~ check if a word is a palindrome || Both Ways ~ Palindrome? || work=const t = s.toLowerCase().replace(/[^a-z0-9]/g, '');;if (!t) return '';;return t === [...t].reverse().join('') ? 'Yes, a palindrome' : 'No, not a palindrome';
+case: vowel counter ~ how many vowels are in my text || Vowel Hunt ~ AEIOU || work=return (s.match(/[aeiou]/gi) || []).length + ' vowels';
+case: caesar cipher ~ secret message encoder ~ encode a message by shifting letters || Secret Shift ~ Spy Note || work=return s.replace(/[a-z]/gi, (c) => {;;  const base = c < 'a' ? 65 : 97;;  return String.fromCharCode((c.charCodeAt(0) - base + 3) % 26 + base);;});
+case: morse code translator ~ text to morse code || Dot Dash ~ Morse Maker || work=const code = { a: '.-', b: '-...', c: '-.-.', d: '-..', e: '.', f: '..-.', g: '--.', h: '....', i: '..', j: '.---', k: '-.-', l: '.-..', m: '--', n: '-.', o: '---', p: '.--.', q: '--.-', r: '.-.', s: '...', t: '-', u: '..-', v: '...-', w: '.--', x: '-..-', y: '-.--', z: '--..', ' ': '/' };;return [...s.toLowerCase()].map((c) => code[c] || c).join(' ');
+case: remove duplicate lines ~ tool that removes repeated lines || No Repeats ~ Line Cleaner || work=return [...new Set(s.split('\n'))].join('\n');
+case: sort lines alphabetically ~ alphabetize a list tool || In Order ~ A to Z || work=return s.split('\n').filter((line) => line.trim()).sort((a, b) => a.localeCompare(b)).join('\n');
+case: binary translator ~ text to binary || Ones and Zeros ~ Bit Talk || work=return [...s].map((c) => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+case: acronym maker ~ make an acronym from a phrase || Short Form ~ Initials || work=return s.split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase()).join('');
+case: pig latin translator ~ translate english to pig latin || Igpay ~ Pig Talk || work=return s.replace(/[a-z]+/gi, (w) => {;;  const i = w.search(/[aeiou]/i);;  return i < 1 ? w + 'way' : w.slice(i) + w.slice(0, i) + 'ay';;});
+case: reading time estimator ~ how long does my text take to read || Read Time ~ Page Clock || work=const words = s.split(/\s+/).filter(Boolean).length;;return words ? 'About ' + Math.max(1, Math.round(words / 220)) + ' min to read' : '';
+case: url slug generator ~ turn a title into a url slug || Slug It ~ Clean Link || work=return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+case: letter frequency counter ~ which letter appears most || Top Letters ~ Letter Tally || work=const seen = {};;for (const c of s.toLowerCase()) if (/[a-z]/.test(c)) seen[c] = (seen[c] || 0) + 1;;return Object.entries(seen).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, n]) => c + ': ' + n).join(', ');
+=== list
+plan: The items live in one array that is saved on the device. Every change redraws the list.
+html:
+<h1>{{title}}</h1>
+<form id="form">
+{{fields}}
+<button>Add</button>
+</form>
+<ul id="list"></ul>
+<p id="total"></p>
+js:
+const form = document.getElementById('form'), list = document.getElementById('list'), total = document.getElementById('total');
+let items = JSON.parse(localStorage.getItem('{{key}}') || '[]');
+function draw() {
+  localStorage.setItem('{{key}}', JSON.stringify(items));
+  list.textContent = '';
+  items.forEach((item, i) => {
+    const row = document.createElement('li'), remove = document.createElement('button');
+    row.textContent = {{line}};
+    remove.textContent = '{{del}}';
+    remove.onclick = () => { items.splice(i, 1); draw(); };
+    row.append(remove);
+    list.append(row);
+  });
+  total.textContent = {{sum}};
+}
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  items.push(Object.fromEntries(new FormData(form)));
+  form.reset();
+  draw();
+});
+draw();
+case: expense tracker ~ app to track my spending ~ budget app || Penny Log ~ Where It Went || f=what:What:text,cost:Cost:number || key=costs || line=item.what + ': ' + item.cost || sum='Total: ' + items.reduce((n, item) => n + Number(item.cost), 0).toFixed(2)
+case: reading list app ~ app to keep track of books I read ~ book log || Read Pile ~ Last Page || f=title:Title:text,author:Author:text || key=books || line=item.title + ' by ' + item.author || sum=items.length + ' books'
+case: workout log ~ gym tracker ~ app to track my exercises || Rep Book ~ Lift Log || f=move:Exercise:text,sets:Sets:number,reps:Reps:number || key=lifts || line=item.move + ' ' + item.sets + ' x ' + item.reps || sum='Total reps: ' + items.reduce((n, item) => n + item.sets * item.reps, 0)
+case: birthday reminder app ~ keep track of birthdays || Cake Days ~ Candle Count || f=name:Name:text,day:Date:date || key=days || line=item.name + ', ' + item.day || sum=items.length + ' birthdays saved'
+case: shopping list ~ grocery list app || Basket ~ Aisle Five || f=item:Item:text,count:How many:number || key=shop || line=item.count + ' x ' + item.item || sum=items.length + ' things to buy'
+case: plant watering tracker ~ app to track when I watered my plants || Leaf Diary ~ Thirsty? || f=plant:Plant:text,day:Watered on:date || key=plants || line=item.plant + ', last watered ' + item.day || sum=items.length + ' plants'
+case: movie watchlist with ratings ~ rate movies I watched || Popcorn Notes ~ Seen It || f=film:Film:text,stars:Stars out of 5:number || key=films || line=item.film + ' ' + '★'.repeat(item.stars) || sum=items.length + ' films'
+case: sales log for my stall ~ app to record what I sell || Till Roll ~ Stall Sales || f=what:Sold:text,price:Price:number || key=sales || line=item.what + ' for ' + item.price || sum='Takings: ' + items.reduce((n, item) => n + Number(item.price), 0).toFixed(2)
+case: fishing log ~ track the fish I catch || Net Notes ~ The Big One || f=fish:Fish:text,kg:Weight in kg:number || key=fish || line=item.fish + ', ' + item.kg + ' kg' || sum='Heaviest: ' + Math.max(0, ...items.map((item) => item.kg)) + ' kg'
+case: running log ~ track my runs ~ jogging app || Road Diary ~ Mile Book || f=day:Date:date,km:Distance in km:number || key=runs || line=item.day + ': ' + item.km + ' km' || sum='Total: ' + items.reduce((n, item) => n + Number(item.km), 0) + ' km'
+=== todo
+ask: to do list ~ todo app ~ task list with checkboxes ~ chore checklist
+title: Done and Dusted ~ Small Steps ~ Today's List ~ Tick Tock Tasks
+plan: Each task has a text and a done mark. Clicking a task flips the mark, and the list is saved on the device.
+css:
+li { cursor: pointer; }
+.done { text-decoration: line-through; opacity: 0.5; }
+html:
+<h1>{{title}}</h1>
+<form id="form"><input id="task" placeholder="What needs doing?" required> <button>Add</button></form>
+<ul id="list"></ul>
+<p id="left"></p>
+js:
+const form = document.getElementById('form'), task = document.getElementById('task'), list = document.getElementById('list'), left = document.getElementById('left');
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+function draw() {
+  localStorage.setItem('tasks', JSON.stringify(tasks));
+  list.textContent = '';
+  for (const t of tasks) {
+    const row = document.createElement('li');
+    row.textContent = t.text;
+    row.className = t.done ? 'done' : '';
+    row.onclick = () => { t.done = !t.done; draw(); };
+    list.append(row);
+  }
+  left.textContent = tasks.filter((t) => !t.done).length + ' left';
+}
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  tasks.push({ text: task.value, done: false });
+  task.value = '';
+  draw();
+});
+draw();
+=== notes
+ask: notes app ~ sticky notes ~ app to write quick notes
+title: Scribble ~ Pocket Notes ~ Loose Leaf
+plan: Notes are cards in a grid. Typing in one saves it straight away.
+css:
+#notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+textarea { height: 140px; }
+html:
+<h1>{{title}}</h1>
+<button id="add">New note</button>
+<div id="notes"></div>
+js:
+const box = document.getElementById('notes');
+let notes = JSON.parse(localStorage.getItem('notes') || '[""]');
+const save = () => localStorage.setItem('notes', JSON.stringify(notes));
+function draw() {
+  box.textContent = '';
+  notes.forEach((note, i) => {
+    const area = document.createElement('textarea');
+    area.value = note;
+    area.oninput = () => { notes[i] = area.value; save(); };
+    box.append(area);
+  });
+}
+document.getElementById('add').onclick = () => { notes.push(''); save(); draw(); };
+draw();
+=== timer
+ask: countdown timer ~ {{min}} minute timer ~ egg timer ~ focus timer
+title: Steady ~ Time's Up ~ Slow Burn ~ One Thing
+var: min=3,5,10,20,25,45
+plan: One number holds the seconds left. An interval takes one away each second and stops at zero.
+html:
+<h1>{{title}}</h1>
+<p id="time" class="big"></p>
+<button id="go">Start</button> <button id="reset">Reset</button>
+js:
+const time = document.getElementById('time'), go = document.getElementById('go');
+const full = {{min}} * 60;
+let left = full, timer = null;
+function show() {
+  time.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+  go.textContent = timer ? 'Pause' : 'Start';
+}
+function stop() { clearInterval(timer); timer = null; show(); }
+go.onclick = () => {
+  if (timer) return stop();
+  timer = setInterval(() => { left--; if (left <= 0) { left = 0; stop(); time.textContent = 'Done!'; } else show(); }, 1000);
+  show();
+};
+document.getElementById('reset').onclick = () => { left = full; stop(); };
+show();
+=== stopwatch
+ask: stopwatch ~ stopwatch with laps ~ lap timer
+title: Split Second ~ Lap It ~ Quick Clock
+plan: Elapsed time comes from the clock, so it stays exact. Laps are added to a list.
+html:
+<h1>{{title}}</h1>
+<p id="time" class="big">0.0</p>
+<button id="go">Start</button> <button id="lap">Lap</button> <button id="reset">Reset</button>
+<ol id="laps"></ol>
+js:
+const time = document.getElementById('time'), go = document.getElementById('go'), laps = document.getElementById('laps');
+let begun = 0, saved = 0, timer = null;
+const now = () => (saved + (timer ? Date.now() - begun : 0)) / 1000;
+const show = () => { time.textContent = now().toFixed(1); };
+go.onclick = () => {
+  if (timer) { saved = now() * 1000; clearInterval(timer); timer = null; } else { begun = Date.now(); timer = setInterval(show, 100); }
+  go.textContent = timer ? 'Stop' : 'Start';
+};
+document.getElementById('lap').onclick = () => { const row = document.createElement('li'); row.textContent = now().toFixed(1) + ' s'; laps.append(row); };
+document.getElementById('reset').onclick = () => { clearInterval(timer); timer = null; saved = 0; laps.textContent = ''; go.textContent = 'Start'; show(); };
+=== clock
+ask: digital clock ~ clock page ~ show the current time
+title: Right Now ~ Wall Clock ~ The Hour
+plan: The page asks for the time every second and writes it out.
+html:
+<h1>{{title}}</h1>
+<p id="time" class="big"></p>
+<p id="day"></p>
+js:
+function tick() {
+  const now = new Date();
+  document.getElementById('time').textContent = now.toLocaleTimeString();
+  document.getElementById('day').textContent = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+}
+setInterval(tick, 1000);
+tick();
+=== pick
+plan: The choices are in a list. A button picks one at random and shows it large.
+html:
+<h1>{{title}}</h1>
+<p id="out" class="big">{{first}}</p>
+<button id="go">{{button}}</button>
+js:
+const choices = [{{choices}}];
+const out = document.getElementById('out');
+document.getElementById('go').onclick = () => {
+  let next = out.textContent;
+  while (next === out.textContent) next = choices[Math.floor(Math.random() * choices.length)];
+  out.textContent = next;
+};
+case: random dinner picker ~ what should I cook app ~ something that picks dinner || Pot Luck ~ What's Cooking || first=Hungry? || button=Pick for me || choices='Mushroom risotto', 'Fish tacos', 'Lentil soup', 'Pancakes', 'Fried rice', 'Baked potatoes'
+case: random compliment button ~ compliment generator || Kind Words ~ Good Egg || first=Press the button || button=Say something nice || choices='You make hard things look easy.', 'Your laugh is contagious.', 'You ask good questions.', 'People feel calm around you.', 'You keep your promises.'
+case: drawing idea generator ~ what should I draw || Blank Page ~ Sketch Spark || first=Pencil ready? || button=Give me an idea || choices='A snail with a tiny house', 'Your left shoe', 'A lighthouse in fog', 'A robot watering plants', 'The view from a plane'
+case: truth or dare questions ~ party question generator || Spill It ~ Dare You || first=Who goes first? || button=Next || choices='Truth: what was your last lie?', 'Dare: speak in rhyme for a minute', 'Truth: who do you text most?', 'Dare: hop to the kitchen', 'Truth: what scares you?'
+case: random exercise picker ~ workout generator || Sweat Box ~ Move It || first=Warm up first || button=Next move || choices='20 squats', '30 second plank', '15 push-ups', '40 jumping jacks', '12 lunges each side'
+case: magic 8 ball ~ fortune teller app || Ask the Orb ~ Cloudy Ball || first=Think of a question || button=Shake || choices='Yes, soon.', 'Not this year.', 'Ask again after lunch.', 'It looks likely.', 'I would not bet on it.', 'Absolutely.'
+case: writing prompt generator ~ story idea button || First Line ~ Once Upon || first=Stuck? || button=New prompt || choices='The letter arrived forty years late.', 'Nobody on the bus had a face.', 'She sold weather in jars.', 'The dog knew the way home. We did not.'
+=== dice
+ask: dice roller ~ roll {{n}} dice ~ roll a {{side}} sided die
+title: High Roller ~ Tumble ~ Snake Eyes
+var: n=2,3,1 ; side=6,20,12,8
+plan: Each die is a random whole number from 1 to the number of sides. The total is shown too.
+html:
+<h1>{{title}}</h1>
+<p id="out" class="big">?</p>
+<p id="total"></p>
+<button id="roll">Roll</button>
+js:
+const dice = {{n}}, sides = {{side}};
+document.getElementById('roll').onclick = () => {
+  const rolls = Array.from({ length: dice }, () => 1 + Math.floor(Math.random() * sides));
+  document.getElementById('out').textContent = rolls.join('  ');
+  document.getElementById('total').textContent = 'Total ' + rolls.reduce((a, b) => a + b, 0);
+};
+=== coin
+ask: coin flip ~ heads or tails app ~ flip a coin
+title: Heads Up ~ Call It ~ Toss
+plan: Math.random is below one half in half of all flips, so that decides heads or tails. I also keep a count.
+html:
+<h1>{{title}}</h1>
+<p id="side" class="big">Ready?</p>
+<button id="flip">Flip</button>
+<p id="count">Heads 0, tails 0</p>
+js:
+let heads = 0, tails = 0;
+document.getElementById('flip').onclick = () => {
+  const isHeads = Math.random() < 0.5;
+  if (isHeads) heads++; else tails++;
+  document.getElementById('side').textContent = isHeads ? 'Heads' : 'Tails';
+  document.getElementById('count').textContent = 'Heads ' + heads + ', tails ' + tails;
+};
+=== password
+ask: password generator ~ random password maker ~ strong password tool
+title: Locksmith ~ Keymaker ~ Hard to Guess
+plan: The browser's secure random numbers pick each character. A slider sets the length.
+html:
+<h1>{{title}}</h1>
+<p id="out" class="big"></p>
+<label>Length <input id="size" type="range" min="8" max="32" value="16"></label>
+<button id="go">New password</button>
+js:
+const letters = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!?#%&*';
+const size = document.getElementById('size');
+function make() {
+  const picks = crypto.getRandomValues(new Uint32Array(Number(size.value)));
+  document.getElementById('out').textContent = [...picks].map((n) => letters[n % letters.length]).join('');
+}
+document.getElementById('go').onclick = make;
+size.oninput = make;
+make();
+=== palette
+ask: color palette generator ~ random color generator ~ app that makes color schemes
+title: Swatch ~ Five Shades ~ Paint Chips
+plan: One random hue starts the set and the others follow at even steps. Clicking a color copies it.
+css:
+#row { display: flex; height: 200px; margin: 20px 0; }
+#row button { flex: 1; border-radius: 0; margin: 0; color: #000; }
+html:
+<h1>{{title}}</h1>
+<div id="row"></div>
+<button id="go">New colors</button>
+<p id="note">Click a color to copy it.</p>
+js:
+const row = document.getElementById('row'), note = document.getElementById('note');
+function make() {
+  row.textContent = '';
+  const start = Math.floor(Math.random() * 360);
+  for (let i = 0; i < 5; i++) {
+    const color = 'hsl(' + (start + i * 30) % 360 + ', 65%, ' + (40 + i * 10) + '%)', part = document.createElement('button');
+    part.style.background = color;
+    part.onclick = () => { navigator.clipboard?.writeText(color); note.textContent = 'Copied ' + color; };
+    row.append(part);
+  }
+}
+document.getElementById('go').onclick = make;
+make();
+=== counter
+ask: click counter ~ tally counter ~ app that counts people coming in ~ button that counts clicks
+title: Click Click ~ Head Count ~ Plus One
+plan: One number goes up or down and is saved so it survives a reload.
+html:
+<h1>{{title}}</h1>
+<p id="count" class="big"></p>
+<button id="up">+1</button> <button id="down">-1</button> <button id="zero">Reset</button>
+js:
+let count = Number(localStorage.getItem('count') || 0);
+function set(value) {
+  count = Math.max(0, value);
+  localStorage.setItem('count', count);
+  document.getElementById('count').textContent = count;
+}
+document.getElementById('up').onclick = () => set(count + 1);
+document.getElementById('down').onclick = () => set(count - 1);
+document.getElementById('zero').onclick = () => set(0);
+set(count);
+=== calculator
+ask: calculator ~ simple calculator app ~ pocket calculator
+title: Sum Thing ~ Add It Up ~ Four Keys
+plan: Buttons build a sum as text. Equals works it out, and only digits and operators can get in.
+css:
+#keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 320px; }
+html:
+<h1>{{title}}</h1>
+<p id="screen" class="big">0</p>
+<div id="keys"></div>
+js:
+const screen_ = document.getElementById('screen'), keys = document.getElementById('keys');
+let sum = '';
+for (const key of ['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '.', 'C', '+', '=']) {
+  const button = document.createElement('button');
+  button.textContent = key;
+  button.onclick = () => press(key);
+  keys.append(button);
+}
+function press(key) {
+  if (key === 'C') sum = '';
+  else if (key === '=') { try { sum = String(Function('return ' + sum)()); } catch { sum = ''; } }
+  else sum += key;
+  screen_.textContent = sum || '0';
+}
+=== catch
+ask: game where you catch {{good}} ~ catching game with a basket ~ game about collecting {{good}} and avoiding {{bad}}
+title: Quick Hands ~ Falling For It ~ Basket Case ~ Sky Snacks
+var: good=🍎,🐟,⭐,🍓,🧀,🌰 ; bad=💣,🔥,🪨,🌵 ; me=🧺,🐻,🦔,🐱 ; rate=2,3,4
+plan: Things fall from the top. The player moves along the bottom with the arrow keys or mouse. Good ones score and bad ones end the game.
+html:
+<h1>{{title}}</h1>
+<p id="score">Score 0</p>
+<canvas id="game" width="360" height="440"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+let x = 180, score = 0, things = [], over = false, wait = 0;
+canvas.onmousemove = (e) => { x = e.offsetX; };
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') x -= 25; if (e.key === 'ArrowRight') x += 25; });
+canvas.onclick = () => { if (over) { score = 0; things = []; over = false; loop(); } };
+function loop() {
+  ctx.clearRect(0, 0, 360, 440);
+  ctx.font = '30px sans-serif';
+  ctx.textAlign = 'center';
+  if (--wait < 0) { things.push({ x: 20 + Math.random() * 320, y: 0, good: Math.random() < 0.7 }); wait = 40; }
+  for (const t of things) {
+    t.y += {{rate}} + score / 10;
+    ctx.fillText(t.good ? '{{good}}' : '{{bad}}', t.x, t.y);
+    if (t.y > 400 && t.y < 430 && Math.abs(t.x - x) < 30) { if (t.good) score++; else over = true; t.y = 999; }
+  }
+  things = things.filter((t) => t.y < 460);
+  ctx.fillText('{{me}}', x, 430);
+  label.textContent = over ? 'Game over with ' + score + '. Click to play again.' : 'Score ' + score;
+  if (!over) requestAnimationFrame(loop);
+}
+loop();
+=== dodge
+ask: game where you dodge {{bad}} ~ avoid the {{bad}} game ~ endless dodging game
+title: Close Call ~ Near Miss ~ Swerve
+var: bad=☄️,🚗,🧊,👻,🦈 ; me=🚀,🚲,🐢,🏄 ; pace=3,4,5
+plan: Obstacles come from the right at random heights. The player moves up and down, and the score is the time survived.
+html:
+<h1>{{title}}</h1>
+<p id="score">Use the up and down arrows</p>
+<canvas id="game" width="480" height="300"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+const down = {};
+let y, rocks, time, over;
+document.addEventListener('keydown', (e) => { down[e.key] = true; });
+document.addEventListener('keyup', (e) => { down[e.key] = false; });
+canvas.onmousemove = (e) => { y = e.offsetY; };
+canvas.onclick = () => { if (over) start(); };
+function start() { y = 150; rocks = []; time = 0; over = false; loop(); }
+function loop() {
+  time++;
+  if (down.ArrowUp) y -= 5;
+  if (down.ArrowDown) y += 5;
+  y = Math.max(20, Math.min(280, y));
+  if (time % 30 === 0) rocks.push({ x: 500, y: 20 + Math.random() * 260 });
+  ctx.clearRect(0, 0, 480, 300);
+  ctx.font = '28px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('{{me}}', 50, y);
+  for (const r of rocks) {
+    r.x -= {{pace}} + time / 600;
+    ctx.fillText('{{bad}}', r.x, r.y);
+    if (Math.hypot(r.x - 50, r.y - y) < 26) over = true;
+  }
+  rocks = rocks.filter((r) => r.x > -30);
+  label.textContent = over ? 'Crashed after ' + Math.floor(time / 60) + ' s. Click to retry.' : Math.floor(time / 60) + ' s';
+  if (!over) requestAnimationFrame(loop);
+}
+start();
+=== shooter
+ask: space shooter ~ game where you shoot {{foe}} ~ alien shooting game
+title: Last Ship ~ Star Guard ~ Pew Pew
+var: foe=👾,🛸,🐝,🎈 ; me=🚀,🔫,🐸
+plan: The ship follows the arrow keys and space fires. A shot that comes close to a foe removes both.
+html:
+<h1>{{title}}</h1>
+<p id="score">Arrows to move, space to fire</p>
+<canvas id="game" width="400" height="440"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+const down = {};
+let x = 200, shots = [], foes = [], score = 0, tick = 0, over = false;
+document.addEventListener('keydown', (e) => {
+  down[e.key] = true;
+  if (e.key === ' ') { e.preventDefault(); if (over) { foes = []; score = 0; over = false; loop(); } else shots.push({ x, y: 400 }); }
+});
+document.addEventListener('keyup', (e) => { down[e.key] = false; });
+function loop() {
+  if (down.ArrowLeft) x = Math.max(15, x - 6);
+  if (down.ArrowRight) x = Math.min(385, x + 6);
+  if (tick++ % 45 === 0) foes.push({ x: 20 + Math.random() * 360, y: 0 });
+  shots.forEach((s) => { s.y -= 8; });
+  foes.forEach((f) => { f.y += 1.5 + score / 20; if (f.y > 430) over = true; });
+  for (const s of shots) for (const f of foes) if (Math.hypot(s.x - f.x, s.y - f.y) < 22) { s.y = -99; f.y = -999; f.hit = true; score++; }
+  shots = shots.filter((s) => s.y > 0);
+  foes = foes.filter((f) => !f.hit);
+  ctx.clearRect(0, 0, 400, 440);
+  ctx.font = '28px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('{{me}}', x, 425);
+  foes.forEach((f) => ctx.fillText('{{foe}}', f.x, f.y));
+  ctx.fillStyle = '{{accent}}';
+  shots.forEach((s) => ctx.fillRect(s.x - 2, s.y, 4, 12));
+  label.textContent = over ? 'They got past you. Score ' + score + '. Space to retry.' : 'Score ' + score;
+  if (!over) requestAnimationFrame(loop);
+}
+loop();
+=== snake
+ask: snake game ~ classic snake ~ snake game that gets faster
+title: Long Boi ~ Slither ~ Tail Chase ~ Hungry Line
+var: grid=16,20,24 ; pace=100,120,140
+plan: The snake is an array of cells. Each tick adds a head and drops the tail, unless it ate. Hitting a wall or itself ends the game.
+html:
+<h1>{{title}}</h1>
+<p id="score">Arrow keys to steer</p>
+<canvas id="game" width="400" height="400"></canvas>
+js:
+const ctx = document.getElementById('game').getContext('2d'), label = document.getElementById('score');
+const size = {{grid}}, cell = 400 / size;
+let snake, dir, next, food, timer;
+const spot = () => ({ x: Math.floor(Math.random() * size), y: Math.floor(Math.random() * size) });
+function start() {
+  snake = [{ x: 5, y: 5 }];
+  dir = next = { x: 1, y: 0 };
+  food = spot();
+  clearInterval(timer);
+  timer = setInterval(step, {{pace}});
+}
+function step() {
+  dir = next;
+  const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+  if (head.x < 0 || head.y < 0 || head.x >= size || head.y >= size || snake.some((s) => s.x === head.x && s.y === head.y)) {
+    clearInterval(timer);
+    timer = null;
+    label.textContent = 'Game over. Length ' + snake.length + '. Press space.';
+    return;
+  }
+  snake.unshift(head);
+  if (head.x === food.x && head.y === food.y) food = spot(); else snake.pop();
+  label.textContent = 'Length ' + snake.length;
+  ctx.clearRect(0, 0, 400, 400);
+  ctx.fillStyle = '{{accent}}';
+  snake.forEach((s) => ctx.fillRect(s.x * cell, s.y * cell, cell - 1, cell - 1));
+  ctx.fillStyle = '{{second}}';
+  ctx.fillRect(food.x * cell, food.y * cell, cell - 1, cell - 1);
+}
+document.addEventListener('keydown', (e) => {
+  const way = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+  if (way && way[0] !== -dir.x) next = { x: way[0], y: way[1] };
+  if (e.key === ' ' && !timer) start();
+});
+start();
+=== pong
+ask: pong game ~ paddle and ball game ~ pong against the computer
+title: Back and Forth ~ Paddle Up ~ Table Talk
+var: pace=3,4,5
+plan: The ball bounces off the top, the bottom and both paddles. The computer paddle follows the ball a little too slowly.
+html:
+<h1>{{title}}</h1>
+<p id="score">Move the mouse</p>
+<canvas id="game" width="500" height="320"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+let me = 130, cpu = 130, mine = 0, theirs = 0, ball;
+const serve = (way) => { ball = { x: 250, y: 160, dx: {{pace}} * way, dy: 2 }; };
+canvas.onmousemove = (e) => { me = e.offsetY - 30; };
+function loop() {
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+  if (ball.y < 5 || ball.y > 315) ball.dy *= -1;
+  cpu += Math.sign(ball.y - cpu - 30) * 2.4;
+  if (ball.dx < 0 && ball.x < 22 && ball.y > me && ball.y < me + 60) { ball.dx *= -1.05; ball.dy = (ball.y - me - 30) / 8; }
+  if (ball.dx > 0 && ball.x > 478 && ball.y > cpu && ball.y < cpu + 60) ball.dx *= -1.05;
+  if (ball.x < 0) { theirs++; serve(1); }
+  if (ball.x > 500) { mine++; serve(-1); }
+  ctx.clearRect(0, 0, 500, 320);
+  ctx.fillStyle = '{{accent}}';
+  ctx.fillRect(10, me, 10, 60);
+  ctx.fillRect(480, cpu, 10, 60);
+  ctx.fillRect(ball.x - 5, ball.y - 5, 10, 10);
+  label.textContent = mine + ' : ' + theirs;
+  requestAnimationFrame(loop);
+}
+serve(1);
+loop();
+=== breakout
+ask: breakout game ~ brick breaker ~ game where a ball breaks blocks
+title: Brick by Brick ~ Demolition ~ Wall Ball
+var: rows=3,4,5
+plan: Bricks are a list of positions. The ball removes any brick it touches and bounces. The paddle follows the mouse.
+html:
+<h1>{{title}}</h1>
+<p id="score">Move the mouse to steer</p>
+<canvas id="game" width="420" height="400"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+let paddle = 170, ball, bricks, over;
+function start() {
+  ball = { x: 210, y: 300, dx: 3, dy: -3 };
+  bricks = [];
+  over = false;
+  for (let row = 0; row < {{rows}}; row++) for (let col = 0; col < 7; col++) bricks.push({ x: col * 60 + 4, y: row * 24 + 30 });
+  loop();
+}
+canvas.onmousemove = (e) => { paddle = e.offsetX - 40; };
+canvas.onclick = () => { if (over) start(); };
+function loop() {
+  ball.x += ball.dx;
+  ball.y += ball.dy;
+  if (ball.x < 6 || ball.x > 414) ball.dx *= -1;
+  if (ball.y < 6) ball.dy *= -1;
+  if (ball.dy > 0 && ball.y > 370 && ball.y < 382 && ball.x > paddle && ball.x < paddle + 80) { ball.dy *= -1; ball.dx = (ball.x - paddle - 40) / 9; }
+  const hit = bricks.findIndex((b) => ball.x > b.x && ball.x < b.x + 52 && ball.y > b.y && ball.y < b.y + 18);
+  if (hit >= 0) { bricks.splice(hit, 1); ball.dy *= -1; }
+  over = ball.y > 410 || !bricks.length;
+  ctx.clearRect(0, 0, 420, 400);
+  ctx.fillStyle = '{{accent}}';
+  bricks.forEach((b) => ctx.fillRect(b.x, b.y, 52, 18));
+  ctx.fillStyle = '{{second}}';
+  ctx.fillRect(paddle, 376, 80, 10);
+  ctx.fillRect(ball.x - 5, ball.y - 5, 10, 10);
+  label.textContent = !bricks.length ? 'You cleared it! Click to play again.' : over ? 'Missed! Click to try again.' : bricks.length + ' bricks left';
+  if (!over) requestAnimationFrame(loop);
+}
+start();
+=== flappy
+ask: flappy bird game ~ game where a {{me}} flies through gaps ~ tap to fly game
+title: Flap Happy ~ Mind the Gap ~ Up Up Up
+var: me=🐤,🦇,🐝,🐳 ; gap=120,130,150
+plan: Gravity pulls the player down and a tap pushes up. Pipes slide left with a gap at a random height.
+html:
+<h1>{{title}}</h1>
+<p id="score">Click or press space</p>
+<canvas id="game" width="360" height="440"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+let y, fall, pipes, score, tick, over = true;
+function flap() { if (over) start(); fall = -6; }
+canvas.onclick = flap;
+document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); flap(); } });
+function start() { y = 200; fall = 0; pipes = []; score = 0; tick = 0; over = false; loop(); }
+function loop() {
+  fall += 0.35;
+  y += fall;
+  if (tick++ % 100 === 0) pipes.push({ x: 360, top: 50 + Math.random() * 200 });
+  ctx.clearRect(0, 0, 360, 440);
+  ctx.fillStyle = '{{accent}}';
+  for (const p of pipes) {
+    p.x -= 2;
+    ctx.fillRect(p.x, 0, 46, p.top);
+    ctx.fillRect(p.x, p.top + {{gap}}, 46, 440);
+    if (p.x < 95 && p.x > 20 && (y < p.top + 10 || y > p.top + {{gap}} - 5)) over = true;
+    if (p.x === 20) score++;
+  }
+  if (y > 440 || y < 0) over = true;
+  ctx.font = '28px sans-serif';
+  ctx.fillText('{{me}}', 66, y);
+  label.textContent = over ? 'Score ' + score + '. Click to fly again.' : 'Score ' + score;
+  if (!over) requestAnimationFrame(loop);
+}
+start();
+=== maze
+ask: maze game ~ find the way out game ~ labyrinth game
+title: Dead End ~ Lost and Found ~ Which Way
+plan: The maze is carved by walking to random unvisited cells until none are left, so there is always a way out.
+html:
+<h1>{{title}}</h1>
+<p id="note">Use the arrow keys to reach the other corner</p>
+<canvas id="game" width="420" height="420"></canvas>
+js:
+const ctx = document.getElementById('game').getContext('2d'), n = 21, cell = 20;
+let open, me;
+function carve(x, y) {
+  open[y][x] = true;
+  for (const [dx, dy] of [[0, -2], [2, 0], [0, 2], [-2, 0]].sort(() => Math.random() - 0.5)) {
+    const a = x + dx, b = y + dy;
+    if (a > 0 && b > 0 && a < n && b < n && !open[b][a]) { open[y + dy / 2][x + dx / 2] = true; carve(a, b); }
+  }
+}
+function start() { open = Array.from({ length: n }, () => Array(n).fill(false)); carve(1, 1); me = { x: 1, y: 1 }; draw(); }
+function draw() {
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { ctx.fillStyle = open[y][x] ? '{{card}}' : '{{accent}}'; ctx.fillRect(x * cell, y * cell, cell, cell); }
+  ctx.fillStyle = '{{second}}';
+  ctx.fillRect((n - 2) * cell, (n - 2) * cell, cell, cell);
+  ctx.beginPath();
+  ctx.arc(me.x * cell + 10, me.y * cell + 10, 7, 0, 7);
+  ctx.fill();
+}
+document.addEventListener('keydown', (e) => {
+  const way = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+  if (!way || !open[me.y + way[1]][me.x + way[0]]) return;
+  e.preventDefault();
+  me = { x: me.x + way[0], y: me.y + way[1] };
+  draw();
+  if (me.x === n - 2 && me.y === n - 2) { document.getElementById('note').textContent = 'You found the way out! Here is a new one.'; start(); }
+});
+start();
+=== memory
+ask: memory card game ~ matching pairs game ~ memory game with {{theme}}
+title: Two of a Kind ~ Twin Hunt ~ Déjà View
+var: theme=animals,fruit,weather,space
+plan: Every picture is on two shuffled cards. Two open cards that differ are turned back after a moment.
+css:
+#board { display: grid; grid-template-columns: repeat(4, 70px); gap: 10px; }
+#board button { height: 70px; font-size: 1.8rem; margin: 0; padding: 0; }
+html:
+<h1>{{title}}</h1>
+<div id="board"></div>
+<p id="note">Moves 0</p>
+js:
+const pictures = [...{{set}}];
+const board = document.getElementById('board'), note = document.getElementById('note');
+let open = [], found = 0, moves = 0;
+for (const face of [...pictures, ...pictures].sort(() => Math.random() - 0.5)) {
+  const card = document.createElement('button');
+  card.textContent = '?';
+  card.onclick = () => {
+    if (open.length === 2 || card.textContent !== '?') return;
+    card.textContent = face;
+    open.push(card);
+    if (open.length < 2) return;
+    const [a, b] = open;
+    note.textContent = 'Moves ' + ++moves;
+    if (a.textContent === b.textContent) { open = []; if (++found === pictures.length) note.textContent = 'All found in ' + moves + ' moves!'; }
+    else setTimeout(() => { a.textContent = b.textContent = '?'; open = []; }, 700);
+  };
+  board.append(card);
+}
+=== tictactoe
+ask: tic tac toe ~ noughts and crosses ~ two player tic tac toe
+title: Three in a Row ~ X Marks It ~ Cross Paths
+plan: Nine buttons share one board array. After each move I check the eight winning lines.
+css:
+#board { display: grid; grid-template-columns: repeat(3, 90px); gap: 8px; }
+#board button { height: 90px; font-size: 2rem; margin: 0; }
+html:
+<h1>{{title}}</h1>
+<div id="board"></div>
+<p id="note">X starts</p>
+<button id="again">New game</button>
+js:
+const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const board = document.getElementById('board'), note = document.getElementById('note');
+let cells, turn;
+function start() { cells = Array(9).fill(''); turn = 'X'; note.textContent = 'X starts'; draw(); }
+const winner = () => lines.find(([a, b, c]) => cells[a] && cells[a] === cells[b] && cells[a] === cells[c]);
+function draw() {
+  board.textContent = '';
+  cells.forEach((mark, i) => {
+    const button = document.createElement('button');
+    button.textContent = mark;
+    button.onclick = () => play(i);
+    board.append(button);
+  });
+}
+function play(i) {
+  if (cells[i] || winner()) return;
+  cells[i] = turn;
+  draw();
+  if (winner()) note.textContent = turn + ' wins!';
+  else if (cells.every(Boolean)) note.textContent = 'A draw.';
+  else { turn = turn === 'X' ? 'O' : 'X'; note.textContent = turn + ' to play'; }
+}
+document.getElementById('again').onclick = start;
+start();
+=== whack
+ask: whack a mole ~ tap the {{me}} game ~ quick reaction clicking game
+title: Bonk ~ Gotcha ~ Pop Up
+var: me=🐹,🐸,👻,🦀 ; secs=20,30
+plan: One of nine holes shows the target and it keeps moving. A click on it scores, and a timer ends the round.
+css:
+#holes { display: grid; grid-template-columns: repeat(3, 90px); gap: 10px; }
+#holes button { height: 90px; font-size: 2.2rem; margin: 0; }
+html:
+<h1>{{title}}</h1>
+<p id="note">Hit as many as you can</p>
+<div id="holes"></div>
+<button id="go">Start</button>
+js:
+const holes = document.getElementById('holes'), note = document.getElementById('note');
+let at = -1, score = 0, left = 0, mover;
+const buttons = Array.from({ length: 9 }, (_, i) => {
+  const hole = document.createElement('button');
+  hole.onclick = () => { if (left > 0 && i === at) { score++; move(); } };
+  holes.append(hole);
+  return hole;
+});
+function move() { at = Math.floor(Math.random() * 9); buttons.forEach((b, i) => { b.textContent = i === at ? '{{me}}' : ''; }); }
+document.getElementById('go').onclick = () => {
+  clearInterval(mover);
+  score = 0;
+  left = {{secs}};
+  move();
+  mover = setInterval(() => {
+    left--;
+    move();
+    note.textContent = left > 0 ? 'Score ' + score + ', ' + left + ' s left' : 'Time! You got ' + score;
+    if (left <= 0) clearInterval(mover);
+  }, 1000);
+};
+=== guess
+ask: number guessing game ~ guess the number between 1 and {{max}} ~ higher or lower game
+title: Warmer ~ Higher, Lower ~ Got a Hunch
+var: max=50,100,200
+plan: The page picks a secret number and answers each guess with higher or lower, counting the tries.
+html:
+<h1>{{title}}</h1>
+<p>I picked a number from 1 to {{max}}.</p>
+<form id="form"><input id="guess" type="number" min="1" max="{{max}}" required> <button>Guess</button></form>
+<p id="note"></p>
+js:
+let secret = 1 + Math.floor(Math.random() * {{max}}), tries = 0;
+const guess = document.getElementById('guess'), note = document.getElementById('note');
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const n = Number(guess.value);
+  tries++;
+  if (n === secret) {
+    note.textContent = 'Yes, ' + secret + '! It took ' + tries + ' tries. I picked a new one.';
+    secret = 1 + Math.floor(Math.random() * {{max}});
+    tries = 0;
+  } else note.textContent = n < secret ? 'Higher than ' + n : 'Lower than ' + n;
+  guess.value = '';
+});
+=== hangman
+ask: hangman ~ word guessing game ~ guess the word one letter at a time
+title: Last Letter ~ Spell Bound ~ Word Up
+var: words='planet', 'rocket', 'comet', 'galaxy' ; words2='violin', 'trumpet', 'guitar', 'piano' ; lives=6,7,8
+plan: The word shows as blanks. Each letter button fills in matches or costs a life.
+html:
+<h1>{{title}}</h1>
+<p id="word" class="big"></p>
+<div id="keys"></div>
+<p id="note"></p>
+<button id="again">New word</button>
+js:
+const words = [{{wordlist}}];
+let word, used;
+const wrong = () => [...used].filter((c) => !word.includes(c)).length;
+function draw() {
+  const shown = [...word].map((c) => (used.has(c) ? c : '_')).join(' '), lost = wrong() >= {{lives}}, won = !shown.includes('_');
+  document.getElementById('word').textContent = shown;
+  document.getElementById('note').textContent = won ? 'You got it!' : lost ? 'It was ' + word : {{lives}} - wrong() + ' lives left';
+  const keys = document.getElementById('keys');
+  keys.textContent = '';
+  for (const c of 'abcdefghijklmnopqrstuvwxyz') {
+    const key = document.createElement('button');
+    key.textContent = c;
+    key.disabled = used.has(c) || won || lost;
+    key.onclick = () => { used.add(c); draw(); };
+    keys.append(key);
+  }
+}
+function start() { word = words[Math.floor(Math.random() * words.length)]; used = new Set(); draw(); }
+document.getElementById('again').onclick = start;
+start();
+=== quiz
+plan: Questions are a list with the right answer first. The options are shuffled, and the score shows at the end.
+html:
+<h1>{{title}}</h1>
+<p id="question" class="big"></p>
+<div id="options"></div>
+<p id="note"></p>
+js:
+const questions = [
+{{qs}}
+];
+let at = 0, score = 0;
+function show() {
+  const options = document.getElementById('options');
+  options.textContent = '';
+  if (at === questions.length) { document.getElementById('question').textContent = 'You got ' + score + ' of ' + questions.length; return; }
+  const [question, ...answers] = questions[at];
+  document.getElementById('question').textContent = question;
+  for (const answer of [...answers].sort(() => Math.random() - 0.5)) {
+    const button = document.createElement('button');
+    button.textContent = answer;
+    button.onclick = () => {
+      if (answer === answers[0]) score++;
+      document.getElementById('note').textContent = answer === answers[0] ? 'Right!' : 'It was ' + answers[0];
+      at++;
+      show();
+    };
+    options.append(button);
+  }
+}
+show();
+case: quiz about planets ~ space quiz || Orbit Test ~ Star Pupil || qs=['Which planet is the largest?', 'Jupiter', 'Mars', 'Venus'],;;['Which planet is closest to the Sun?', 'Mercury', 'Earth', 'Saturn'],;;['Which planet is called the Red Planet?', 'Mars', 'Neptune', 'Jupiter'],
+case: capital cities quiz ~ geography quiz || Capital Gains ~ Map Reader || qs=['What is the capital of Japan?', 'Tokyo', 'Kyoto', 'Osaka'],;;['What is the capital of Canada?', 'Ottawa', 'Toronto', 'Vancouver'],;;['What is the capital of Egypt?', 'Cairo', 'Giza', 'Luxor'],
+case: animal quiz ~ quiz about animals for kids || Paws for Thought ~ Wild Guess || qs=['Which animal has a trunk?', 'Elephant', 'Lion', 'Horse'],;;['Which bird cannot fly?', 'Penguin', 'Eagle', 'Robin'],;;['How many legs does a spider have?', 'Eight', 'Six', 'Ten'],
+case: cooking quiz ~ food quiz || Chef's Test ~ Taste Buds || qs=['What is hummus made from?', 'Chickpeas', 'Lentils', 'Rice'],;;['Which spice is the most expensive?', 'Saffron', 'Cumin', 'Paprika'],;;['What makes bread rise?', 'Yeast', 'Salt', 'Oil'],
+=== math
+ask: math practice app ~ {{word}} practice for kids ~ math game
+title: Number Gym ~ Sum Fun ~ Count Me In
+var: op=+,-,* ; top=10,12,20
+plan: Two random numbers make a sum. A right answer adds to the streak and brings the next one.
+html:
+<h1>{{title}}</h1>
+<p id="sum" class="big"></p>
+<form id="form"><input id="answer" type="number" required> <button>Check</button></form>
+<p id="note">Streak 0</p>
+js:
+let a, b, streak = 0;
+const answer = document.getElementById('answer');
+function next() {
+  a = 1 + Math.floor(Math.random() * {{top}});
+  b = 1 + Math.floor(Math.random() * {{top}});
+  document.getElementById('sum').textContent = a + ' {{op}} ' + b;
+  answer.value = '';
+  answer.focus();
+}
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const right = a {{op}} b, ok = Number(answer.value) === right;
+  streak = ok ? streak + 1 : 0;
+  document.getElementById('note').textContent = (ok ? 'Right! ' : 'It was ' + right + '. ') + 'Streak ' + streak;
+  next();
+});
+next();
+=== rps
+ask: rock paper scissors ~ rock paper scissors against the computer
+title: Best of Three ~ Paper Cut ~ Fist Bump
+plan: The computer picks at random. The choices are in a circle, so one subtraction tells who wins.
+html:
+<h1>{{title}}</h1>
+<div id="hands"></div>
+<p id="note" class="big">Choose one</p>
+<p id="score">0 : 0</p>
+js:
+const names = ['Rock', 'Paper', 'Scissors'];
+let mine = 0, theirs = 0;
+names.forEach((name, me) => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => {
+    const cpu = Math.floor(Math.random() * 3), result = (me - cpu + 3) % 3;
+    if (result === 1) mine++;
+    if (result === 2) theirs++;
+    document.getElementById('note').textContent = names[cpu] + '. ' + ['A draw', 'You win', 'You lose'][result];
+    document.getElementById('score').textContent = mine + ' : ' + theirs;
+  };
+  document.getElementById('hands').append(button);
+});
+=== reaction
+ask: reaction time test ~ how fast are my reflexes ~ click when it turns green
+title: Blink ~ Quick Draw ~ Reflex
+plan: After a random wait the box turns green and I note the time. The click shows how long it took.
+css:
+#box { width: 100%; height: 220px; font-size: 1.3rem; }
+html:
+<h1>{{title}}</h1>
+<button id="box">Click to start</button>
+<p id="best"></p>
+js:
+const box = document.getElementById('box');
+let state = 'idle', shown, timer, best = Infinity;
+box.onclick = () => {
+  if (state === 'wait') { clearTimeout(timer); state = 'idle'; box.style.background = ''; box.textContent = 'Too soon! Click to retry.'; return; }
+  if (state === 'go') {
+    const ms = Date.now() - shown;
+    best = Math.min(best, ms);
+    state = 'idle';
+    box.style.background = '';
+    box.textContent = ms + ' ms. Click to go again.';
+    document.getElementById('best').textContent = 'Best ' + best + ' ms';
+    return;
+  }
+  state = 'wait';
+  box.style.background = '#c0392b';
+  box.textContent = 'Wait for green...';
+  timer = setTimeout(() => { state = 'go'; shown = Date.now(); box.style.background = '#27ae60'; box.textContent = 'Now!'; }, 1000 + Math.random() * 3000);
+};
+=== typing
+ask: typing speed test ~ typing game ~ words per minute test
+title: Fast Fingers ~ Key Notes ~ Home Row
+plan: The clock starts at the first key. When the text matches, words per minute is the word count over the time.
+html:
+<h1>{{title}}</h1>
+<p id="goal" class="big"></p>
+<input id="typed" placeholder="Type the line above" autocomplete="off">
+<p id="note"></p>
+js:
+const lines = ['The kettle sang before the sun was up', 'Five brown foxes slept under the porch', 'Rain made small rivers in the garden path'];
+const typed = document.getElementById('typed'), note = document.getElementById('note');
+let goal, begun;
+function next() { goal = lines[Math.floor(Math.random() * lines.length)]; begun = null; typed.value = ''; document.getElementById('goal').textContent = goal; }
+typed.addEventListener('input', () => {
+  begun ??= Date.now();
+  if (typed.value === goal) {
+    const minutes = (Date.now() - begun) / 60000;
+    note.textContent = Math.round(goal.split(' ').length / minutes) + ' words per minute';
+    next();
+  } else note.textContent = goal.startsWith(typed.value) ? 'Good so far' : 'There is a mistake';
+});
+next();
+=== simon
+ask: simon says game ~ repeat the color pattern game ~ color memory game
+title: Copycat ~ Follow Me ~ Again, Again
+plan: Each round adds one random color to a list and plays it back. The player repeats the whole list.
+css:
+#pads { display: grid; grid-template-columns: repeat(2, 120px); gap: 10px; }
+#pads button { height: 120px; margin: 0; opacity: 0.45; }
+#pads .lit { opacity: 1; }
+html:
+<h1>{{title}}</h1>
+<div id="pads"></div>
+<p id="note">Watch, then repeat</p>
+<button id="go">Start</button>
+js:
+const pads = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f'].map((color, i) => {
+  const pad = document.createElement('button');
+  pad.style.background = color;
+  pad.onclick = () => press(i);
+  document.getElementById('pads').append(pad);
+  return pad;
+});
+const note = document.getElementById('note');
+let order = [], at = 0, locked = true;
+const flash = (i) => { pads[i].classList.add('lit'); setTimeout(() => pads[i].classList.remove('lit'), 350); };
+function round() {
+  order.push(Math.floor(Math.random() * 4));
+  at = 0;
+  locked = true;
+  note.textContent = 'Round ' + order.length;
+  order.forEach((i, n) => setTimeout(() => flash(i), 600 * (n + 1)));
+  setTimeout(() => { locked = false; }, 600 * (order.length + 1));
+}
+function press(i) {
+  if (locked) return;
+  flash(i);
+  if (i !== order[at]) { note.textContent = 'You reached round ' + order.length; locked = true; return; }
+  if (++at === order.length) setTimeout(round, 600);
+}
+document.getElementById('go').onclick = () => { order = []; round(); };
+=== clicker
+ask: cookie clicker ~ clicker game with upgrades ~ idle game about {{thing}}
+title: Just One More ~ Crumbs ~ Small Empire
+var: thing=cookies,honey,coins,cheese ; pic=🍪,🍯,🪙,🧀
+plan: Clicking earns points. A helper costs points, earns some every second and gets dearer each time.
+html:
+<h1>{{title}}</h1>
+<p id="count" class="big"></p>
+<button id="click">{{pic}} Click</button> <button id="buy"></button>
+js:
+let count = 0, helpers = 0;
+const price = () => Math.round(15 * 1.25 ** helpers), buy = document.getElementById('buy');
+function show() {
+  document.getElementById('count').textContent = Math.floor(count) + ' {{thing}}';
+  buy.textContent = 'Helper for ' + price() + ' (you have ' + helpers + ')';
+  buy.disabled = count < price();
+}
+document.getElementById('click').onclick = () => { count++; show(); };
+buy.onclick = () => { count -= price(); helpers++; show(); };
+setInterval(() => { count += helpers / 10; show(); }, 100);
+show();
+=== draw
+ask: drawing app ~ paint app ~ sketch pad ~ whiteboard I can draw on
+title: Doodle ~ Loose Lines ~ Wet Paint
+plan: Pressing starts a line and moving extends it on a canvas. Color, brush size and clear are controls above.
+css:
+canvas { touch-action: none; background: #fff; }
+html:
+<h1>{{title}}</h1>
+<input id="color" type="color" value="{{accent}}"> <input id="size" type="range" min="1" max="30" value="5"> <button id="clear">Clear</button>
+<canvas id="pad" width="600" height="400"></canvas>
+js:
+const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+let drawing = false;
+pad.onpointerdown = (e) => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
+pad.onpointermove = (e) => {
+  if (!drawing) return;
+  ctx.lineWidth = document.getElementById('size').value;
+  ctx.strokeStyle = document.getElementById('color').value;
+  ctx.lineCap = 'round';
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+};
+document.onpointerup = () => { drawing = false; };
+document.getElementById('clear').onclick = () => ctx.clearRect(0, 0, pad.width, pad.height);
+=== piano
+ask: piano I can play ~ virtual piano ~ keyboard that plays notes
+title: Eight Notes ~ Upright ~ Little Grand
+var: wave=triangle,sine,square
+plan: Each key has a frequency. A press makes a sound with the Web Audio API that fades out. Letter keys work too.
+css:
+#keys { display: flex; }
+#keys button { flex: 1; height: 180px; margin: 2px; background: #fff; color: #222; border: 1px solid #999; }
+html:
+<h1>{{title}}</h1>
+<div id="keys"></div>
+<p>Click the keys or press A S D F G H J K.</p>
+js:
+const notes = { a: 261.6, s: 293.7, d: 329.6, f: 349.2, g: 392, h: 440, j: 493.9, k: 523.3 };
+let audio;
+function play(key) {
+  audio ??= new AudioContext();
+  const sound = audio.createOscillator(), volume = audio.createGain();
+  sound.type = '{{wave}}';
+  sound.frequency.value = notes[key];
+  volume.gain.setValueAtTime(0.3, audio.currentTime);
+  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.8);
+  sound.connect(volume).connect(audio.destination);
+  sound.start();
+  sound.stop(audio.currentTime + 0.8);
+}
+for (const key of Object.keys(notes)) {
+  const button = document.createElement('button');
+  button.textContent = key.toUpperCase();
+  button.onpointerdown = () => play(key);
+  document.getElementById('keys').append(button);
+}
+document.addEventListener('keydown', (e) => { if (notes[e.key] && !e.repeat) play(e.key); });
+=== metronome
+ask: metronome ~ metronome for guitar practice ~ beat keeper
+title: Tick ~ In Time ~ Steady Hand
+plan: The gap between clicks is 60 seconds over the beats per minute. Each click is a very short sound.
+html:
+<h1>{{title}}</h1>
+<p id="bpm" class="big">100</p>
+<input id="speed" type="range" min="40" max="220" value="100">
+<button id="go">Start</button>
+js:
+const speed = document.getElementById('speed'), go = document.getElementById('go');
+let audio, timer = null;
+function beep() {
+  const sound = audio.createOscillator();
+  sound.frequency.value = 880;
+  sound.connect(audio.destination);
+  sound.start();
+  sound.stop(audio.currentTime + 0.04);
+}
+function run() { clearInterval(timer); timer = setInterval(beep, 60000 / speed.value); }
+go.onclick = () => {
+  audio ??= new AudioContext();
+  if (timer) { clearInterval(timer); timer = null; } else run();
+  go.textContent = timer ? 'Stop' : 'Start';
+};
+speed.oninput = () => { document.getElementById('bpm').textContent = speed.value; if (timer) run(); };
+=== mixer
+ask: rgb color mixer ~ color picker with sliders ~ mix red green and blue
+title: Mix It ~ Three Sliders ~ Hue Knew
+plan: Three sliders from 0 to 255 set a background color, and the hex code is written out.
+css:
+#sample { height: 160px; border-radius: 12px; margin: 16px 0; }
+html:
+<h1>{{title}}</h1>
+<div id="sample"></div>
+<p id="code" class="big"></p>
+<label>Red <input type="range" id="r" max="255" value="120"></label>
+<label>Green <input type="range" id="g" max="255" value="80"></label>
+<label>Blue <input type="range" id="b" max="255" value="200"></label>
+js:
+const sliders = ['r', 'g', 'b'].map((id) => document.getElementById(id));
+function mix() {
+  const hex = '#' + sliders.map((s) => Number(s.value).toString(16).padStart(2, '0')).join('');
+  document.getElementById('sample').style.background = hex;
+  document.getElementById('code').textContent = hex;
+}
+sliders.forEach((s) => s.addEventListener('input', mix));
+mix();
+=== flash
+ask: flashcards app ~ study cards ~ app to learn vocabulary
+title: Flip Side ~ Recall ~ Say It Back
+plan: Cards have a front and a back. Clicking flips the card, and new ones can be added.
+css:
+#card { width: 100%; height: 160px; font-size: 1.5rem; }
+html:
+<h1>{{title}}</h1>
+<button id="card"></button>
+<button id="next">Next card</button>
+<form id="form"><input id="front" placeholder="Front" required> <input id="back" placeholder="Back" required> <button>Add card</button></form>
+js:
+let cards = JSON.parse(localStorage.getItem('cards') || 'null') || [['hello', 'hola'], ['bread', 'pan'], ['water', 'agua']];
+let at = 0, side = 0;
+const card = document.getElementById('card'), front = document.getElementById('front'), back = document.getElementById('back');
+const show = () => { card.textContent = cards[at][side]; };
+card.onclick = () => { side = 1 - side; show(); };
+document.getElementById('next').onclick = () => { at = (at + 1) % cards.length; side = 0; show(); };
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  cards.push([front.value, back.value]);
+  localStorage.setItem('cards', JSON.stringify(cards));
+  front.value = back.value = '';
+});
+show();
+=== poll
+ask: poll app ~ voting page ~ let my friends vote on {{topic}}
+title: Show of Hands ~ You Decide ~ Tally
+var: topic=lunch,a movie,a holiday
+plan: Each option has a count. A vote adds one, and bars show the share of all votes.
+css:
+.bar { height: 14px; background: {{accent}}; border-radius: 7px; margin: 4px 0 14px; }
+html:
+<h1>{{title}}</h1>
+<div id="poll"></div>
+js:
+const votes = {{poll}};
+function draw() {
+  const poll = document.getElementById('poll'), all = Object.values(votes).reduce((a, b) => a + b, 0);
+  poll.textContent = '';
+  for (const name of Object.keys(votes)) {
+    const button = document.createElement('button'), bar = document.createElement('div');
+    button.textContent = name + ' (' + votes[name] + ')';
+    button.onclick = () => { votes[name]++; draw(); };
+    bar.className = 'bar';
+    bar.style.width = (all ? votes[name] / all * 100 : 0) + '%';
+    poll.append(button, bar);
+  }
+}
+draw();
+=== kanban
+ask: kanban board ~ board with to do, doing and done ~ project board
+title: Left to Right ~ Flow ~ On the Board
+plan: Cards have a column number. A click moves a card one column on, and the last column removes it.
+css:
+#board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#board button { display: block; width: 100%; margin: 6px 0; }
+html:
+<h1>{{title}}</h1>
+<form id="form"><input id="name" placeholder="New card" required> <button>Add</button></form>
+<div id="board"></div>
+js:
+const columns = ['To do', 'Doing', 'Done'];
+let cards = JSON.parse(localStorage.getItem('board') || '[]');
+function draw() {
+  localStorage.setItem('board', JSON.stringify(cards));
+  const board = document.getElementById('board');
+  board.textContent = '';
+  columns.forEach((title, n) => {
+    const column = document.createElement('section'), head = document.createElement('h2');
+    head.textContent = title;
+    column.append(head);
+    for (const card of cards.filter((c) => c.at === n)) {
+      const button = document.createElement('button');
+      button.textContent = card.name;
+      button.onclick = () => { card.at++; cards = cards.filter((c) => c.at < 3); draw(); };
+      column.append(button);
+    }
+    board.append(column);
+  });
+}
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  cards.push({ name: document.getElementById('name').value, at: 0 });
+  event.target.reset();
+  draw();
+});
+draw();
+=== countdown
+ask: countdown to {{event}} ~ days until {{event}} ~ how many days left page
+title: Not Long Now ~ Sleeps Left ~ Almost
+var: event=my birthday,the holidays,our wedding,summer
+plan: A date box sets the day. The page shows the days, hours and minutes that are left.
+html:
+<h1>{{title}}</h1>
+<label>Date of {{event}} <input id="day" type="date"></label>
+<p id="left" class="big"></p>
+js:
+const day = document.getElementById('day');
+day.value = localStorage.getItem('day') || new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+function show() {
+  const minutes = Math.floor((new Date(day.value) - Date.now()) / 60000);
+  document.getElementById('left').textContent = minutes > 0 ? Math.floor(minutes / 1440) + ' days, ' + Math.floor(minutes / 60) % 24 + ' hours, ' + minutes % 60 + ' minutes' : 'It is here!';
+}
+day.oninput = () => { localStorage.setItem('day', day.value); show(); };
+setInterval(show, 1000);
+show();
+=== breathe
+ask: breathing exercise app ~ calm down page ~ guided breathing circle
+title: In and Out ~ Slow Air ~ Soft Landing
+var: secs=4,5
+plan: A circle grows while breathing in and shrinks while breathing out, with a CSS transition doing the movement.
+css:
+#circle { width: 140px; height: 140px; margin: 60px auto; border-radius: 50%; background: {{accent}}; transition: transform {{secs}}s ease-in-out; }
+body { text-align: center; }
+html:
+<h1>{{title}}</h1>
+<div id="circle"></div>
+<p id="say" class="big">Get comfortable</p>
+js:
+const circle = document.getElementById('circle'), say = document.getElementById('say');
+let inward = false;
+function next() {
+  inward = !inward;
+  say.textContent = inward ? 'Breathe in' : 'Breathe out';
+  circle.style.transform = inward ? 'scale(1.7)' : 'scale(1)';
+}
+setTimeout(next, 500);
+setInterval(next, {{secs}}000);
+=== tabs
+ask: tabs in html ~ page with tabs ~ tabbed content
+title: Three Rooms ~ Side by Side
+plan: Each button shows its own section and hides the rest.
+html:
+<h1>{{title}}</h1>
+<nav><button data-tab="one">About</button> <button data-tab="two">Hours</button> <button data-tab="three">Contact</button></nav>
+<section id="one"><h2>About</h2><p>We fix old radios and tell you their story.</p></section>
+<section id="two"><h2>Hours</h2><p>Tuesday to Saturday, 10 to 6.</p></section>
+<section id="three"><h2>Contact</h2><p>Knock twice on the green door.</p></section>
+js:
+const buttons = document.querySelectorAll('[data-tab]');
+function show(id) { document.querySelectorAll('section').forEach((s) => { s.hidden = s.id !== id; }); }
+buttons.forEach((button) => { button.onclick = () => show(button.dataset.tab); });
+show('one');
+=== modal
+ask: popup window in html ~ modal dialog ~ button that opens a popup
+title: Knock Knock ~ One Moment
+plan: The dialog element already handles focus and the Escape key, so it only needs opening and closing.
+css:
+dialog { border: 0; border-radius: 12px; padding: 24px; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+html:
+<h1>{{title}}</h1>
+<button id="open">Open</button>
+<dialog id="box"><p>Thanks for stopping by.</p><button id="close">Close</button></dialog>
+js:
+const box = document.getElementById('box');
+document.getElementById('open').onclick = () => box.showModal();
+document.getElementById('close').onclick = () => box.close();
+box.onclick = (e) => { if (e.target === box) box.close(); };
+=== carousel
+ask: image carousel ~ slideshow ~ slider with next and previous buttons
+title: Next Slide ~ Three Views
+plan: The slides are a list and one number says which is showing. The ends wrap around.
+css:
+#slide { display: grid; place-items: center; height: 240px; border-radius: 14px; font-size: 2rem; color: #fff; }
+html:
+<h1>{{title}}</h1>
+<div id="slide"></div>
+<button id="back">Back</button> <button id="next">Next</button>
+js:
+const slides = [['Morning', '#e67e22'], ['Noon', '#2980b9'], ['Night', '#2c3e50']], slide = document.getElementById('slide');
+let at = 0;
+function show(n) {
+  at = (n + slides.length) % slides.length;
+  slide.textContent = slides[at][0];
+  slide.style.background = slides[at][1];
+}
+document.getElementById('next').onclick = () => show(at + 1);
+document.getElementById('back').onclick = () => show(at - 1);
+show(0);
+=== dark
+ask: page with a dark mode button ~ button that changes the background color ~ light and dark theme toggle
+title: Lights Out ~ Day and Night
+plan: One class on the body switches the colors, and the choice is remembered.
+css:
+body.dark { background: #15181c; color: #eee; }
+html:
+<h1>{{title}}</h1>
+<p>Press the button to change the mood.</p>
+<button id="toggle">Switch theme</button>
+js:
+const body = document.body;
+if (localStorage.getItem('dark') === 'yes') body.classList.add('dark');
+document.getElementById('toggle').addEventListener('click', () => {
+  body.classList.toggle('dark');
+  localStorage.setItem('dark', body.classList.contains('dark') ? 'yes' : 'no');
+});
+=== form
+ask: contact form ~ sign up form with validation ~ form that checks the email
+title: Say Hello ~ Drop a Line ~ Join In
+plan: The browser checks required fields and the email shape. The script then shows a thank you with the name.
+html:
+<h1>{{title}}</h1>
+<form id="form">
+<label>Name <input name="name" required></label>
+<label>Email <input name="email" type="email" required></label>
+<label>Message <textarea name="message" rows="4" required></textarea></label>
+<button>Send</button>
+</form>
+<p id="note"></p>
+js:
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = new FormData(event.target).get('name');
+  document.getElementById('note').textContent = 'Thanks, ' + name + '. This demo does not send anything yet.';
+  event.target.reset();
+});
+=== calendar
+ask: calendar page ~ month calendar ~ calendar app
+title: This Month ~ Square Days
+plan: The first weekday of the month tells how many blank squares come first. Buttons move by a month.
+css:
+#days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.today { background: {{accent}}; color: #fff; border-radius: 8px; }
+html:
+<h1>{{title}}</h1>
+<button id="back">Back</button> <button id="next">Next</button>
+<h2 id="month"></h2>
+<div id="days"></div>
+js:
+const now = new Date();
+let year = now.getFullYear(), month = now.getMonth();
+function draw() {
+  const first = new Date(year, month, 1), count = new Date(year, month + 1, 0).getDate(), days = document.getElementById('days');
+  document.getElementById('month').textContent = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  days.textContent = '';
+  for (let i = 0; i < first.getDay(); i++) days.append(document.createElement('span'));
+  for (let d = 1; d <= count; d++) {
+    const box = document.createElement('span');
+    box.textContent = d;
+    if (d === now.getDate() && month === now.getMonth() && year === now.getFullYear()) box.className = 'today';
+    days.append(box);
+  }
+}
+const move = (by) => { const to = new Date(year, month + by, 1); year = to.getFullYear(); month = to.getMonth(); draw(); };
+document.getElementById('next').onclick = () => move(1);
+document.getElementById('back').onclick = () => move(-1);
+draw();
+=== stars
+ask: animated star background ~ snow falling animation ~ particles moving on the screen
+title: Night Drive ~ First Snow
+var: n=80,120,160
+plan: Each particle has a place and a speed. Every frame moves them down, and the ones that leave start again at the top.
+css:
+body { margin: 0; max-width: none; padding: 0; background: #0b1020; overflow: hidden; }
+canvas { display: block; }
+html:
+<canvas id="sky"></canvas>
+js:
+const sky = document.getElementById('sky'), ctx = sky.getContext('2d');
+const fit = () => { sky.width = innerWidth; sky.height = innerHeight; };
+addEventListener('resize', fit);
+fit();
+const dots = Array.from({ length: {{n}} }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 0.5 + Math.random() * 2, v: 0.3 + Math.random() * 1.5 }));
+function loop() {
+  ctx.clearRect(0, 0, sky.width, sky.height);
+  ctx.fillStyle = '#fff';
+  for (const d of dots) {
+    d.y += d.v;
+    if (d.y > sky.height) d.y = 0;
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, 7);
+    ctx.fill();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+=== tower
+ask: stacking game ~ stack the blocks game ~ tower building game
+title: Stack Up ~ Wobble ~ One Block More
+var: pace=3,4,5
+plan: A block slides over the tower. A click drops it, the part that hangs over is cut off, and the next one is narrower.
+html:
+<h1>{{title}}</h1>
+<p id="score">Click to drop the block</p>
+<canvas id="game" width="360" height="440"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+let tower, block, over;
+function start() { tower = [{ x: 110, w: 140 }]; block = { x: 0, w: 140, way: 1 }; over = false; }
+canvas.onclick = () => {
+  if (over) return start();
+  const below = tower.at(-1), left = Math.max(below.x, block.x), right = Math.min(below.x + below.w, block.x + block.w);
+  if (right <= left) { over = true; return; }
+  tower.push({ x: left, w: right - left });
+  block = { x: 0, w: right - left, way: 1 };
+};
+function loop() {
+  if (!over) block.x += block.way * {{pace}};
+  if (block.x < 0 || block.x + block.w > 360) block.way *= -1;
+  const base = 420 - Math.max(0, tower.length - 14) * -24;
+  ctx.clearRect(0, 0, 360, 440);
+  ctx.fillStyle = '{{accent}}';
+  tower.forEach((b, i) => ctx.fillRect(b.x, base - i * 24, b.w, 22));
+  ctx.fillStyle = '{{second}}';
+  ctx.fillRect(block.x, base - tower.length * 24, block.w, 22);
+  label.textContent = over ? 'It fell at ' + (tower.length - 1) + '. Click to try again.' : 'Height ' + (tower.length - 1);
+  requestAnimationFrame(loop);
+}
+start();
+loop();
+=== jump
+ask: jumping game ~ endless runner ~ game where a {{me}} jumps over {{bad}} ~ dinosaur runner game
+title: Hop It ~ Leap Day ~ Run Along
+var: me=🦖,🐰,🏃,🐕 ; bad=🌵,🪨,📦,🔥 ; pace=5,6,7
+plan: Space sets an upward speed and gravity brings the runner back. Obstacles slide in from the right.
+html:
+<h1>{{title}}</h1>
+<p id="score">Press space or click to jump</p>
+<canvas id="game" width="560" height="220"></canvas>
+js:
+const canvas = document.getElementById('game'), ctx = canvas.getContext('2d'), label = document.getElementById('score');
+let y = 0, speed = 0, blocks = [], time = 0, over = false;
+function jump() {
+  if (over) { blocks = []; time = 0; over = false; loop(); }
+  else if (y === 0) speed = 11;
+}
+canvas.onclick = jump;
+document.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); jump(); } });
+function loop() {
+  time++;
+  y = Math.max(0, y + speed);
+  speed = y > 0 ? speed - 0.6 : 0;
+  if (time % 80 === 0) blocks.push(560 + Math.random() * 120);
+  blocks = blocks.map((x) => x - {{pace}} - time / 900).filter((x) => x > -30);
+  ctx.clearRect(0, 0, 560, 220);
+  ctx.fillStyle = '{{accent}}';
+  ctx.fillRect(0, 200, 560, 3);
+  ctx.font = '34px sans-serif';
+  ctx.fillText('{{me}}', 50, 196 - y);
+  for (const x of blocks) { ctx.fillText('{{bad}}', x, 196); if (x > 30 && x < 78 && y < 28) over = true; }
+  label.textContent = over ? 'You ran ' + time + ' steps. Press space to go again.' : time + ' steps';
+  if (!over) requestAnimationFrame(loop);
+}
+loop();
+=== lights
+ask: lights out puzzle ~ puzzle where you turn off all the lights ~ logic puzzle game
+title: Last One Out ~ Off Switch ~ Dim Wit
+var: size=4,5
+plan: A click flips a light and its neighbours. The start is made from random clicks, so it can always be solved.
+css:
+#board { display: grid; grid-template-columns: repeat({{size}}, 60px); gap: 6px; }
+#board button { height: 60px; margin: 0; padding: 0; opacity: 0.2; }
+#board .on { opacity: 1; }
+html:
+<h1>{{title}}</h1>
+<div id="board"></div>
+<p id="note">Turn every light off</p>
+js:
+const size = {{size}}, board = document.getElementById('board');
+let on = Array(size * size).fill(false), moves = 0;
+function flip(i) {
+  const x = i % size, y = Math.floor(i / size);
+  for (const [a, b] of [[x, y], [x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) if (a >= 0 && b >= 0 && a < size && b < size) on[b * size + a] = !on[b * size + a];
+}
+function draw() {
+  buttons.forEach((button, i) => button.classList.toggle('on', on[i]));
+  document.getElementById('note').textContent = on.some(Boolean) ? 'Moves ' + moves : 'All dark in ' + moves + ' moves!';
+}
+const buttons = on.map((_, i) => {
+  const button = document.createElement('button');
+  button.onclick = () => { flip(i); moves++; draw(); };
+  board.append(button);
+  return button;
+});
+for (let i = 0; i < 9; i++) flip(Math.floor(Math.random() * on.length));
+draw();
+=== mines
+ask: minesweeper ~ mine finding game ~ game where you avoid hidden bombs
+title: Tread Lightly ~ Field Day ~ Boom Room
+var: mines=8,10,14
+plan: Mines sit at random cells. Opening a cell shows how many neighbours are mines, and a zero opens its neighbours too.
+css:
+#board { display: grid; grid-template-columns: repeat(9, 34px); gap: 3px; }
+#board button { height: 34px; margin: 0; padding: 0; border-radius: 4px; }
+#board .open { background: var(--card); color: var(--text); }
+html:
+<h1>{{title}}</h1>
+<p id="note">{{mines}} mines. Right click to flag.</p>
+<div id="board"></div>
+js:
+const size = 9, note = document.getElementById('note'), mines = new Set();
+while (mines.size < {{mines}}) mines.add(Math.floor(Math.random() * size * size));
+let left = size * size - mines.size, over = false;
+const around = (i) => [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => [i % size + dx, Math.floor(i / size) + dy])).filter(([x, y]) => x >= 0 && y >= 0 && x < size && y < size).map(([x, y]) => y * size + x);
+function open(i) {
+  const cell = cells[i];
+  if (over || cell.className) return;
+  if (mines.has(i)) { over = true; mines.forEach((m) => { cells[m].textContent = '💣'; }); note.textContent = 'Boom! Reload to try again.'; return; }
+  const near = around(i).filter((n) => mines.has(n)).length;
+  cell.className = 'open';
+  cell.textContent = near || '';
+  if (--left === 0) { over = true; note.textContent = 'You cleared the field!'; }
+  if (!near) around(i).forEach(open);
+}
+const cells = Array.from({ length: size * size }, (_, i) => {
+  const cell = document.createElement('button');
+  cell.onclick = () => open(i);
+  cell.oncontextmenu = (e) => { e.preventDefault(); if (!cell.className) cell.textContent = cell.textContent ? '' : '🚩'; };
+  document.getElementById('board').append(cell);
+  return cell;
+});
+=== slide
+ask: sliding puzzle ~ 15 puzzle ~ number sliding game
+title: Shuffle Up ~ Empty Square ~ Slide Rule
+var: size=3,4
+plan: The tiles are an array with one gap. A tile next to the gap swaps with it. Shuffling uses real moves, so it is solvable.
+css:
+#board { display: grid; grid-template-columns: repeat({{size}}, 74px); gap: 6px; }
+#board button { height: 74px; margin: 0; font-size: 1.5rem; }
+html:
+<h1>{{title}}</h1>
+<div id="board"></div>
+<p id="note">Put the numbers in order</p>
+js:
+const size = {{size}}, board = document.getElementById('board');
+let tiles = Array.from({ length: size * size }, (_, i) => (i + 1) % (size * size));
+function move(i) {
+  const gap = tiles.indexOf(0), far = Math.abs(i % size - gap % size) + Math.abs(Math.floor(i / size) - Math.floor(gap / size));
+  if (far === 1) [tiles[i], tiles[gap]] = [tiles[gap], tiles[i]];
+}
+function draw() {
+  board.textContent = '';
+  tiles.forEach((n, i) => {
+    const tile = document.createElement('button');
+    tile.textContent = n || '';
+    tile.style.visibility = n ? 'visible' : 'hidden';
+    tile.onclick = () => { move(i); draw(); if (tiles.every((t, k) => t === (k + 1) % tiles.length)) document.getElementById('note').textContent = 'Solved!'; };
+    board.append(tile);
+  });
+}
+for (let i = 0; i < 800; i++) move(Math.floor(Math.random() * tiles.length));
+draw();
+=== shop
+ask: shopping cart page ~ small online shop with a cart ~ store page where I can add things to a basket
+title: Corner Shop ~ Little Market ~ The Good Shelf
+plan: Products are a list. The cart counts each product by name, and the total is worked out from both.
+css:
+#shop { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+article { padding: 16px; background: var(--card); border-radius: 12px; }
+html:
+<h1>{{title}}</h1>
+<div id="shop"></div>
+<h2>Your cart</h2>
+<ul id="cart"></ul>
+<p id="total" class="big"></p>
+js:
+const products = [['Honey jar', 7], ['Wool socks', 12], ['Tin mug', 9], ['Candle', 11]];
+const cart = {};
+function draw() {
+  const list = document.getElementById('cart');
+  list.textContent = '';
+  let total = 0;
+  for (const [name, price] of products) {
+    if (!cart[name]) continue;
+    total += cart[name] * price;
+    const row = document.createElement('li'), less = document.createElement('button');
+    row.textContent = cart[name] + ' x ' + name;
+    less.textContent = 'Take one out';
+    less.onclick = () => { cart[name]--; draw(); };
+    row.append(less);
+    list.append(row);
+  }
+  document.getElementById('total').textContent = total ? 'Total ' + total.toFixed(2) : 'Nothing here yet';
+}
+for (const [name, price] of products) {
+  const card = document.createElement('article'), text = document.createElement('p'), add = document.createElement('button');
+  text.textContent = name + ', ' + price.toFixed(2);
+  add.textContent = 'Add';
+  add.onclick = () => { cart[name] = (cart[name] || 0) + 1; draw(); };
+  card.append(text, add);
+  document.getElementById('shop').append(card);
+}
+draw();
+=== search
+ask: searchable list ~ page with a search box that filters a list ~ filter a list of {{thing}} while typing
+title: Find It ~ Look Up ~ Narrow Down
+var: thing=countries,herbs,birds
+plan: Every key press keeps only the entries that contain the typed text and draws them again.
+html:
+<h1>{{title}}</h1>
+<input id="find" placeholder="Search {{thing}}">
+<ul id="list"></ul>
+<p id="count"></p>
+js:
+const all = {{names}};
+const find = document.getElementById('find'), list = document.getElementById('list');
+function draw() {
+  const want = find.value.trim().toLowerCase(), hits = all.filter((name) => name.toLowerCase().includes(want));
+  list.textContent = '';
+  for (const name of hits) { const row = document.createElement('li'); row.textContent = name; list.append(row); }
+  document.getElementById('count').textContent = hits.length + ' of ' + all.length;
+}
+find.addEventListener('input', draw);
+draw();
+=== habit
+ask: habit tracker ~ track my daily habits for a week ~ weekly checklist for habits
+title: Seven Squares ~ Again Today ~ Good Streak
+plan: Each habit has seven marks, one per day. Clicking a day flips its mark, and everything is saved.
+css:
+td, th { padding: 6px 10px; text-align: center; }
+td { cursor: pointer; font-size: 1.3rem; }
+html:
+<h1>{{title}}</h1>
+<form id="form"><input id="name" placeholder="New habit" required> <button>Add</button></form>
+<table id="week"></table>
+js:
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+let habits = JSON.parse(localStorage.getItem('habits') || 'null') || [{ name: 'Walk', marks: Array(7).fill(false) }];
+function draw() {
+  localStorage.setItem('habits', JSON.stringify(habits));
+  const table = document.getElementById('week');
+  table.textContent = '';
+  const head = table.insertRow();
+  for (const text of ['', ...days]) { const cell = document.createElement('th'); cell.textContent = text; head.append(cell); }
+  for (const habit of habits) {
+    const row = table.insertRow(), first = document.createElement('th');
+    first.textContent = habit.name;
+    row.append(first);
+    habit.marks.forEach((mark, i) => {
+      const cell = row.insertCell();
+      cell.textContent = mark ? '✅' : '⬜';
+      cell.onclick = () => { habit.marks[i] = !mark; draw(); };
+    });
+  }
+}
+document.getElementById('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  habits.push({ name: document.getElementById('name').value, marks: Array(7).fill(false) });
+  event.target.reset();
+  draw();
+});
+draw();
+=== chart
+ask: bar chart maker ~ app that draws a bar chart from my numbers ~ simple chart page
+title: Tall and Small ~ Raise the Bar ~ Side by Side
+plan: Each line of text is a name and a number. The widest bar is the largest number and the rest are scaled to it.
+css:
+.bar { padding: 6px 10px; margin: 6px 0; background: var(--main); color: var(--on); border-radius: 6px; white-space: nowrap; box-sizing: border-box; }
+html:
+<h1>{{title}}</h1>
+<textarea id="data" rows="5">Apples 12
+Pears 7
+Plums 18</textarea>
+<div id="chart"></div>
+js:
+const data = document.getElementById('data'), chart = document.getElementById('chart');
+function draw() {
+  const rows = data.value.split('\n').map((line) => /^(.+?)[ ,:]+([\d.]+)\s*$/.exec(line)).filter(Boolean);
+  const most = Math.max(1, ...rows.map((r) => Number(r[2])));
+  chart.textContent = '';
+  for (const [, name, value] of rows) {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.width = Math.max(18, value / most * 100) + '%';
+    bar.textContent = name + ' ' + value;
+    chart.append(bar);
+  }
+}
+data.addEventListener('input', draw);
+draw();
+=== wheel
+ask: spinning wheel ~ wheel of names ~ spin the wheel to choose who goes first
+title: Round and Round ~ Lucky Slice ~ Your Turn
+plan: Each name gets an equal slice of a circle. A spin turns the canvas by a random angle and the slice at the top wins.
+css:
+#wheel { transition: transform 3s ease-out; border-radius: 50%; }
+html:
+<h1>{{title}}</h1>
+<textarea id="names" rows="4">Ada
+Ben
+Chloe
+Dev</textarea>
+<canvas id="wheel" width="300" height="300"></canvas>
+<p id="winner" class="big">▲</p>
+<button id="spin">Spin</button>
+js:
+const wheel = document.getElementById('wheel'), ctx = wheel.getContext('2d'), names = document.getElementById('names');
+let turned = 0;
+const list = () => names.value.split('\n').map((n) => n.trim()).filter(Boolean);
+function draw() {
+  const all = list(), slice = Math.PI * 2 / all.length;
+  all.forEach((name, i) => {
+    ctx.fillStyle = 'hsl(' + i * 360 / all.length + ', 65%, 60%)';
+    ctx.beginPath();
+    ctx.moveTo(150, 150);
+    ctx.arc(150, 150, 150, i * slice, (i + 1) * slice);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(150, 150);
+    ctx.rotate((i + 0.5) * slice);
+    ctx.fillStyle = '#000';
+    ctx.font = '16px sans-serif';
+    ctx.fillText(name, 60, 5);
+    ctx.restore();
+  });
+}
+document.getElementById('spin').onclick = () => {
+  const all = list();
+  turned += 1080 + Math.floor(Math.random() * 360);
+  wheel.style.transform = 'rotate(' + turned + 'deg)';
+  const at = ((90 - turned) % 360 + 360) % 360;
+  setTimeout(() => { document.getElementById('winner').textContent = '▲ ' + all[Math.floor(at / 360 * all.length)]; }, 3000);
+};
+names.addEventListener('input', draw);
+draw();
+=== shuffle
+ask: random team generator ~ split names into teams ~ app that makes fair groups
+title: Fair Teams ~ Split Up ~ Pick Sides
+var: teams=2,3,4
+plan: The names are shuffled and dealt out one by one, so the teams differ by one person at most.
+html:
+<h1>{{title}}</h1>
+<textarea id="names" rows="7" placeholder="One name per line"></textarea>
+<label>Teams <input id="teams" type="number" min="2" value="{{teams}}"></label>
+<button id="go">Make teams</button>
+<div id="out"></div>
+js:
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+document.getElementById('go').onclick = () => {
+  const names = shuffle(document.getElementById('names').value.split('\n').map((n) => n.trim()).filter(Boolean));
+  const teams = Array.from({ length: Number(document.getElementById('teams').value) }, () => []);
+  names.forEach((name, i) => teams[i % teams.length].push(name));
+  const out = document.getElementById('out');
+  out.textContent = '';
+  teams.forEach((team, i) => {
+    const line = document.createElement('p');
+    line.textContent = 'Team ' + (i + 1) + ': ' + team.join(', ');
+    out.append(line);
+  });
+};
+=== pixel
+ask: pixel art maker ~ pixel drawing grid ~ color in the squares app
+title: Tiny Squares ~ Dot by Dot ~ Eight Bit
+var: size=12,16,20
+plan: A grid of cells takes the chosen color. Holding the button down paints while moving.
+css:
+#grid { display: grid; grid-template-columns: repeat({{size}}, 1fr); width: 400px; max-width: 100%; touch-action: none; }
+#grid div { aspect-ratio: 1; background: #fff; border: 1px solid #ddd; }
+html:
+<h1>{{title}}</h1>
+<input id="color" type="color" value="{{accent}}"> <button id="clear">Clear</button>
+<div id="grid"></div>
+js:
+const grid = document.getElementById('grid'), color = document.getElementById('color');
+for (let i = 0; i < {{size}} * {{size}}; i++) grid.append(document.createElement('div'));
+const paint = (cell) => { if (cell !== grid) cell.style.background = color.value; };
+grid.onpointerdown = (e) => paint(e.target);
+grid.onpointerover = (e) => { if (e.buttons) paint(e.target); };
+document.getElementById('clear').onclick = () => { for (const cell of grid.children) cell.style.background = ''; };
+=== beats
+ask: drum machine ~ beat maker ~ make music with a step sequencer
+title: Boom Clap ~ Loop Hole ~ Sixteen Steps
+plan: Each row is a sound and each column a step. A timer walks over the columns and plays the marked cells.
+css:
+.row { display: grid; grid-template-columns: 60px repeat(8, 1fr); gap: 5px; margin: 6px 0; align-items: center; }
+.row button { height: 40px; margin: 0; padding: 0; opacity: 0.3; }
+.row .on { opacity: 1; }
+html:
+<h1>{{title}}</h1>
+<div id="rows"></div>
+<button id="play">Play</button>
+js:
+const sounds = [['Kick', 70], ['Tom', 160], ['Bell', 700]], on = sounds.map(() => Array(8).fill(false));
+let audio, timer = null, at = 0;
+sounds.forEach(([name], r) => {
+  const row = document.createElement('div'), label = document.createElement('span');
+  row.className = 'row';
+  label.textContent = name;
+  row.append(label);
+  for (let c = 0; c < 8; c++) {
+    const cell = document.createElement('button');
+    cell.onclick = () => { on[r][c] = !on[r][c]; cell.classList.toggle('on', on[r][c]); };
+    row.append(cell);
+  }
+  document.getElementById('rows').append(row);
+});
+function hit(pitch) {
+  const sound = audio.createOscillator(), volume = audio.createGain();
+  sound.frequency.value = pitch;
+  volume.gain.setValueAtTime(0.4, audio.currentTime);
+  volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.2);
+  sound.connect(volume).connect(audio.destination);
+  sound.start();
+  sound.stop(audio.currentTime + 0.2);
+}
+document.getElementById('play').onclick = (e) => {
+  audio ??= new AudioContext();
+  if (timer) { clearInterval(timer); timer = null; }
+  else timer = setInterval(() => { sounds.forEach(([, pitch], r) => { if (on[r][at]) hit(pitch); }); at = (at + 1) % 8; }, 200);
+  e.target.textContent = timer ? 'Stop' : 'Play';
+};
+=== life
+ask: game of life ~ conway's game of life ~ cell simulation
+title: Born Again ~ Petri Dish ~ Little Lives
+plan: A cell lives on with two or three neighbours and is born with three. A new grid is made from the old one each step.
+html:
+<h1>{{title}}</h1>
+<canvas id="world" width="400" height="400"></canvas>
+<button id="run">Pause</button> <button id="new">New world</button>
+js:
+const canvas = document.getElementById('world'), ctx = canvas.getContext('2d'), n = 50, cell = 8;
+let world, running = true;
+const seed = () => { world = Array.from({ length: n }, () => Array.from({ length: n }, () => Math.random() < 0.25)); };
+function near(x, y) {
+  let count = 0;
+  for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) if ((dx || dy) && world[(y + dy + n) % n][(x + dx + n) % n]) count++;
+  return count;
+}
+function step() {
+  if (running) world = world.map((row, y) => row.map((alive, x) => { const c = near(x, y); return c === 3 || alive && c === 2; }));
+  ctx.clearRect(0, 0, 400, 400);
+  ctx.fillStyle = '{{accent}}';
+  world.forEach((row, y) => row.forEach((alive, x) => { if (alive) ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1); }));
+}
+canvas.onclick = (e) => { const x = Math.floor(e.offsetX / cell), y = Math.floor(e.offsetY / cell); world[y][x] = !world[y][x]; };
+document.getElementById('run').onclick = (e) => { running = !running; e.target.textContent = running ? 'Pause' : 'Run'; };
+document.getElementById('new').onclick = seed;
+seed();
+setInterval(step, 120);
+=== story
+ask: choose your own adventure ~ interactive story game ~ text adventure about {{place}}
+title: Two Doors ~ Turn the Page ~ What Next?
+var: place=a cave,an old house
+plan: Each scene has a text and choices that lead to other scenes. Showing a scene builds one button per choice.
+html:
+<h1>{{title}}</h1>
+<p id="text" class="big"></p>
+<div id="choices"></div>
+js:
+const scenes = {{scenes}};
+function show(name) {
+  const [text, ...choices] = scenes[name], box = document.getElementById('choices');
+  document.getElementById('text').textContent = text;
+  box.textContent = '';
+  for (const [label, next] of choices) {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.onclick = () => show(next);
+    box.append(button);
+  }
+}
+show('start');
+=== battle
+ask: turn based battle game ~ fight a {{foe}} game ~ small rpg battle
+title: Last Stand ~ Sword and Soup ~ Your Move
+var: foe=dragon,troll,goblin
+plan: Both sides have health. Each turn the player strikes, heals or shields, and then the foe hits back.
+html:
+<h1>{{title}}</h1>
+<p id="state" class="big"></p>
+<button data-do="hit">Strike</button> <button data-do="heal">Heal</button> <button data-do="block">Block</button>
+<p id="log">A {{foe}} blocks the road.</p>
+js:
+const roll = (low, high) => low + Math.floor(Math.random() * (high - low + 1));
+let me = 40, foe = 50;
+function show(text) {
+  document.getElementById('state').textContent = 'You ' + Math.max(0, me) + ' · {{foe}} ' + Math.max(0, foe);
+  if (text) document.getElementById('log').textContent = text;
+}
+function turn(action) {
+  if (me <= 0 || foe <= 0) { me = 40; foe = 50; return show('A new {{foe}} appears.'); }
+  let text = '';
+  if (action === 'hit') { const n = roll(5, 11); foe -= n; text = 'You strike for ' + n + '. '; }
+  if (action === 'heal') { const n = roll(6, 12); me = Math.min(40, me + n); text = 'You heal ' + n + '. '; }
+  if (foe <= 0) return show(text + 'You won!');
+  const blow = Math.round(roll(4, 10) * (action === 'block' ? 0.25 : 1));
+  me -= blow;
+  show(text + 'The {{foe}} hits for ' + blow + '.' + (me <= 0 ? ' You fall.' : ''));
+}
+document.querySelectorAll('[data-do]').forEach((button) => { button.onclick = () => turn(button.dataset.do); });
+show();
+=== balls
+ask: bouncing balls ~ balls bouncing around the screen ~ physics animation with gravity
+title: Bounce House ~ Rubber Room
+var: n=8,14,25
+plan: Every ball has a place and a speed. Gravity adds to the fall, and walls turn the speed around with a small loss.
+html:
+<h1>{{title}}</h1>
+<canvas id="room" width="600" height="380"></canvas>
+<p>Click to throw in another ball.</p>
+js:
+const canvas = document.getElementById('room'), ctx = canvas.getContext('2d');
+const ball = (x, y) => ({ x, y, r: 8 + Math.random() * 16, dx: Math.random() * 6 - 3, dy: 0, color: 'hsl(' + Math.random() * 360 + ', 70%, 55%)' });
+const balls = Array.from({ length: {{n}} }, () => ball(50 + Math.random() * 500, 60));
+canvas.onclick = (e) => balls.push(ball(e.offsetX, e.offsetY));
+function loop() {
+  ctx.clearRect(0, 0, 600, 380);
+  for (const b of balls) {
+    b.dy += 0.25;
+    b.x += b.dx;
+    b.y += b.dy;
+    if (b.x < b.r || b.x > 600 - b.r) { b.dx *= -1; b.x = Math.max(b.r, Math.min(600 - b.r, b.x)); }
+    if (b.y > 380 - b.r) { b.y = 380 - b.r; b.dy *= -0.88; }
+    ctx.fillStyle = b.color;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, 7);
+    ctx.fill();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+=== markdown
+ask: markdown previewer ~ live markdown editor ~ write markdown and see it formatted
+title: Plain to Pretty ~ Mark My Words
+plan: A few replacements turn headings, bold, italics and lists into HTML. The text is escaped first so it is safe.
+css:
+#view { padding: 16px; background: var(--card); border-radius: 10px; text-align: left; }
+html:
+<h1>{{title}}</h1>
+<textarea id="text" rows="8"># Hello
+This is **bold** and *slanted*.
+- one
+- two</textarea>
+<div id="view"></div>
+js:
+const text = document.getElementById('text');
+function draw() {
+  document.getElementById('view').innerHTML = text.value
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/^### (.*)$/gm, '<h3>$1</h3>').replace(/^## (.*)$/gm, '<h2>$1</h2>').replace(/^# (.*)$/gm, '<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^- (.*)$/gm, '<li>$1</li>').replace(/\n(?!<)/g, '<br>');
+}
+text.addEventListener('input', draw);
+draw();
+=== gallery
+ask: photo gallery ~ image gallery with a bigger view ~ picture grid that opens on click
+title: Wall of Light ~ Frame by Frame
+plan: Drawn color tiles stand in for photos. A click opens the tile large in a dialog.
+css:
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+#grid button { height: 130px; margin: 0; }
+dialog { width: min(80vw, 600px); height: 60vh; border: 0; border-radius: 14px; color: #fff; font-size: 2rem; }
+html:
+<h1>{{title}}</h1>
+<div id="grid"></div>
+<dialog id="big"></dialog>
+js:
+const pictures = [['Harbour', 200], ['Forest', 130], ['Desert', 35], ['Dusk', 280], ['Poppy field', 5], ['Glacier', 185]];
+const big = document.getElementById('big');
+for (const [name, hue] of pictures) {
+  const paint = 'linear-gradient(160deg, hsl(' + hue + ', 70%, 65%), hsl(' + (hue + 40) + ', 60%, 30%))', tile = document.createElement('button');
+  tile.textContent = name;
+  tile.style.background = paint;
+  tile.onclick = () => { big.textContent = name; big.style.background = paint; big.showModal(); };
+  document.getElementById('grid').append(tile);
+}
+big.onclick = () => big.close();
+=== world
+ask: world clock ~ time in different cities ~ what time is it in other countries
+title: Elsewhere ~ Meanwhile In ~ Around the World
+plan: The browser knows every time zone, so each city only needs its zone name.
+html:
+<h1>{{title}}</h1>
+<ul id="cities"></ul>
+js:
+const cities = { London: 'Europe/London', 'New York': 'America/New_York', Tokyo: 'Asia/Tokyo', Sydney: 'Australia/Sydney', Cairo: 'Africa/Cairo' };
+function draw() {
+  const list = document.getElementById('cities');
+  list.textContent = '';
+  for (const [city, timeZone] of Object.entries(cities)) {
+    const row = document.createElement('li');
+    row.textContent = city + ' ' + new Date().toLocaleTimeString(undefined, { timeZone, hour: '2-digit', minute: '2-digit' });
+    list.append(row);
+  }
+}
+setInterval(draw, 1000);
+draw();
+=== merge
+ask: 2048 game ~ number merging puzzle ~ game where equal tiles join
+title: Double Up ~ Two by Two ~ Sum Tiles
+plan: Each row slides the same way: drop the gaps, join equal neighbours, fill up with zeros. The other directions turn the board first.
+css:
+#board { display: grid; grid-template-columns: repeat(4, 72px); gap: 8px; }
+#board div { height: 72px; display: grid; place-items: center; border-radius: 10px; background: var(--card); font-size: 1.5rem; font-weight: 700; }
+html:
+<h1>{{title}}</h1>
+<p id="score">Score 0</p>
+<div id="board"></div>
+<p>Use the arrow keys.</p>
+js:
+let grid = Array.from({ length: 4 }, () => Array(4).fill(0)), score = 0;
+function drop() {
+  const free = [];
+  grid.forEach((row, y) => row.forEach((n, x) => { if (!n) free.push([x, y]); }));
+  if (!free.length) return;
+  const [x, y] = free[Math.floor(Math.random() * free.length)];
+  grid[y][x] = Math.random() < 0.9 ? 2 : 4;
+}
+function slide(row) {
+  const list = row.filter(Boolean);
+  for (let i = 0; i < list.length - 1; i++) if (list[i] === list[i + 1]) { list[i] *= 2; score += list[i]; list.splice(i + 1, 1); }
+  while (list.length < 4) list.push(0);
+  return list;
+}
+const turn = () => { grid = grid[0].map((_, x) => grid.map((row) => row[x]).reverse()); };
+function move(turns) {
+  const before = JSON.stringify(grid);
+  for (let i = 0; i < turns; i++) turn();
+  grid = grid.map(slide);
+  for (let i = turns; i < 4; i++) turn();
+  if (JSON.stringify(grid) !== before) drop();
+  draw();
+}
+function draw() {
+  const board = document.getElementById('board');
+  board.textContent = '';
+  for (const n of grid.flat()) {
+    const tile = document.createElement('div');
+    tile.textContent = n || '';
+    if (n) { tile.style.background = '{{accent}}'; tile.style.color = 'var(--on)'; tile.style.opacity = 0.4 + Math.log2(n) / 18; }
+    board.append(tile);
+  }
+  document.getElementById('score').textContent = 'Score ' + score;
+}
+document.addEventListener('keydown', (e) => {
+  const turns = { ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2, ArrowUp: 3 }[e.key];
+  if (turns === undefined) return;
+  e.preventDefault();
+  move(turns);
+});
+drop();
+drop();
+draw();
+=== blocks
+ask: tetris game ~ falling blocks game ~ tetris clone
+title: Drop Zone ~ Fit Right In ~ Line Up
+var: pace=400,500,600
+plan: The field is a grid. A piece is a small grid that moves until it would overlap. Then it is added to the field and full rows go.
+html:
+<h1>{{title}}</h1>
+<p id="score">Rows 0</p>
+<canvas id="game" width="240" height="440"></canvas>
+<p>Arrows move and turn the piece.</p>
+js:
+const ctx = document.getElementById('game').getContext('2d'), w = 12, h = 22, cell = 20;
+const shapes = [[[1, 1, 1, 1]], [[1, 1], [1, 1]], [[0, 1, 0], [1, 1, 1]], [[1, 0, 0], [1, 1, 1]], [[0, 1, 1], [1, 1, 0]]];
+let field = Array.from({ length: h }, () => Array(w).fill(0)), rows = 0, piece;
+const fresh = () => { piece = { shape: shapes[Math.floor(Math.random() * shapes.length)], x: 4, y: 0 }; };
+const fits = (shape, x, y) => shape.every((row, dy) => row.every((on, dx) => !on || (y + dy < h && x + dx >= 0 && x + dx < w && !field[y + dy][x + dx])));
+function fall() {
+  if (fits(piece.shape, piece.x, piece.y + 1)) piece.y++;
+  else {
+    piece.shape.forEach((row, dy) => row.forEach((on, dx) => { if (on) field[piece.y + dy][piece.x + dx] = 1; }));
+    const left = field.filter((row) => row.includes(0));
+    rows += h - left.length;
+    field = [...Array.from({ length: h - left.length }, () => Array(w).fill(0)), ...left];
+    fresh();
+    if (!fits(piece.shape, piece.x, piece.y)) { field = field.map((row) => row.map(() => 0)); rows = 0; }
+  }
+  draw();
+}
+function draw() {
+  ctx.clearRect(0, 0, 240, 440);
+  ctx.fillStyle = '{{accent}}';
+  field.forEach((row, y) => row.forEach((on, x) => { if (on) ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1); }));
+  ctx.fillStyle = '{{second}}';
+  piece.shape.forEach((row, y) => row.forEach((on, x) => { if (on) ctx.fillRect((piece.x + x) * cell, (piece.y + y) * cell, cell - 1, cell - 1); }));
+  document.getElementById('score').textContent = 'Rows ' + rows;
+}
+document.addEventListener('keydown', (e) => {
+  const side = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (side && fits(piece.shape, piece.x + side, piece.y)) piece.x += side;
+  if (e.key === 'ArrowUp') { const turned = piece.shape[0].map((_, x) => piece.shape.map((row) => row[x]).reverse()); if (fits(turned, piece.x, piece.y)) piece.shape = turned; }
+  if (e.key === 'ArrowDown') fall();
+  if (e.key.startsWith('Arrow')) { e.preventDefault(); draw(); }
+});
+fresh();
+draw();
+setInterval(fall, {{pace}});
+=== platform
+ask: platformer game ~ jump between platforms game ~ mario style game
+title: High Hopes ~ Ledge ~ Mind the Drop
+var: me=🐸,🦊,🐧 ; goal=🏁,💎,🌟
+plan: Platforms are rectangles. Gravity pulls the player down, landing on a platform stops the fall, and up jumps only from the ground.
+html:
+<h1>{{title}}</h1>
+<p id="note">Arrows to run and jump</p>
+<canvas id="game" width="560" height="340"></canvas>
+js:
+const ctx = document.getElementById('game').getContext('2d'), note = document.getElementById('note'), down = {};
+const floors = [[0, 320, 140], [180, 270, 90], [310, 220, 90], [200, 150, 80], [340, 100, 80], [470, 70, 90]];
+let x = 30, y = 300, fall = 0, ground = false;
+document.addEventListener('keydown', (e) => { down[e.key] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); });
+document.addEventListener('keyup', (e) => { down[e.key] = false; });
+function loop() {
+  if (down.ArrowLeft) x -= 4;
+  if (down.ArrowRight) x += 4;
+  if (down.ArrowUp && ground) fall = -10;
+  fall += 0.5;
+  ground = false;
+  for (const [left, top, wide] of floors) if (fall >= 0 && x > left - 10 && x < left + wide + 10 && y <= top && y + fall >= top) { y = top; fall = 0; ground = true; }
+  y += fall;
+  if (y > 400) { x = 30; y = 300; fall = 0; note.textContent = 'You fell. Try again!'; }
+  if (x > 500 && y <= 70) { note.textContent = 'You made it to the top!'; x = 30; y = 300; }
+  ctx.clearRect(0, 0, 560, 340);
+  ctx.fillStyle = '{{accent}}';
+  for (const [left, top, wide] of floors) ctx.fillRect(left, top, wide, 12);
+  ctx.font = '26px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('{{goal}}', 520, 66);
+  ctx.fillText('{{me}}', x, y - 2);
+  requestAnimationFrame(loop);
+}
+loop();
